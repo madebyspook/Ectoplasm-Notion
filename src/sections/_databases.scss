@@ -75,6 +75,16 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     @include mixins.db-hover-button();
 }
 
+// Database toolbar — Native fill while a menu or settings panel is open.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-collection-filter,
+    .notion-collection-sort,
+    .notion-collection-automation-edit-view,
+    .notion-collection-edit-view
+) {
+    --ca-bacIntTra: var(--spook-bg-interact);
+}
+
 // View settings — The dialog is beside the backdrop, not inside it.
 .notion-app-inner.notion-dark-theme :where(.notion-view-settings-popup-background + div [role="dialog"] [role="button"][aria-label="Close"]:has(svg.xMarkSmall)) {
     @include mixins.db-frame-button();
@@ -120,8 +130,8 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
 // --- Table View ---
 
 
-// Table view — Column header
-.notion-app-inner.notion-dark-theme :where(.notion-table-view-header-cell [role="button"][aria-haspopup="dialog"]):where(:hover) {
+// Table view — Column header hover and open menu.
+.notion-app-inner.notion-dark-theme :where(.notion-table-view-header-cell [role="button"][aria-haspopup="dialog"]):where(:hover, [aria-expanded="true"]) {
     background-color: var(--spook-bg-interact) !important;
 }
 
@@ -231,8 +241,8 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     --cl-carHovBac: var(--spook-bg-interact);
 }
 
-// Gallery view — Empty card-title placeholder.
-.notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item [data-content-editable-leaf][placeholder]:empty) {
+// Gallery and Board views — Empty card-title placeholder.
+.notion-app-inner.notion-dark-theme :where(:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [data-content-editable-leaf][placeholder]:empty) {
     --ca-texDisTra: var(--spook-text-muted);
 }
 
@@ -261,6 +271,26 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
 // --- Board view ---
 
 
+// Board view — Default column header and body.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-board-view [style*="background-color: var(--ca-bacSecTra)"]:is(
+        .notion-board-group,
+        :has([role="button"] > svg.plusSmall):has([role="button"] > svg.ellipsisSmall)
+    )
+) {
+    background-color: var(--spook-bg-secondary) !important;
+}
+
+// Board view — Gray column header and body.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-board-view [style*="background-color: var(--ca-graBacPriTra)"]:is(
+        .notion-board-group,
+        :has([role="button"] > svg.plusSmall):has([role="button"] > svg.ellipsisSmall)
+    )
+) {
+    background-color: color-mix(in srgb, var(--spook-bg-tertiary) 75%, var(--spook-bg-secondary)) !important;
+}
+
 // Board view — Default and gray card faces.
 .notion-app-inner.notion-dark-theme :where(.notion-board-view .notion-collection-item) {
     --c-bacEle: var(--spook-bg-tertiary); // Default
@@ -278,6 +308,14 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     .notion-board-view [role="button"]:has(> svg.ellipsisSmall, > svg.plusSmall):not(.notion-collection-item *, [style*="--c-texTer"]) // Board view — Column options and header Add card buttons.
 ) {
     @include mixins.db-hover-button();
+}
+
+// Board view — New page button fill in default and gray columns.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-board-view .notion-board-group:is([style*="--ca-bacSecTra"], [style*="--ca-graBacPriTra"])
+    [role="button"][style*="--c-texTer"]:has(> svg.plusSmall):not(.notion-collection-item *)
+) {
+    @include mixins.db-frame-button(var(--spook-bg-primary));
 }
 
 // Card Edit and More buttons triggered by shared rule in Gallery View
