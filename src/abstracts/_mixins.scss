@@ -27,7 +27,7 @@
     }
 }
 
-@mixin db-frame-button() {
+@mixin db-frame-button($background: var(--spook-bg-tertiary)) {
     @include db-hover-button();
-    background-color: var(--spook-bg-tertiary) !important;
+    background-color: $background !important;
 }

@@ -203,6 +203,13 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Page link
 
+// Equation — Empty block placeholder background.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-equation-block [data-content-editable-void] [style*="--ca-graBacPriTra"]:has(> [role="button"][aria-haspopup="dialog"])
+) {
+    --ca-graBacPriTra: var(--spook-bg-tertiary);
+}
+
 // Equation — The open editor paints both its trigger and a block selection halo.
 .notion-app-inner.notion-dark-theme :where(
     .notion-equation-block [role="button"][aria-expanded="true"],
@@ -319,4 +326,14 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 // Table of contents — Entry hover.
 .notion-app-inner.notion-dark-theme :where(.notion-table_of_contents-block a[role="link"]):hover {
     background-color: var(--spook-bg-interact) !important;
+}
+
+// Floating table of contents — Current entry hover.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-overlay-container [role="dialog"]
+    [style*="background-color: var(--c-bacPri)"][style*="--c-shaOutLg"] > div
+    > a[role="link"][href*="#"][style*="--c-bluTexAccPri"]:hover
+    > div[style*="background: var(--ca-bacTerTra)"]
+) {
+    --ca-bacTerTra: var(--spook-bg-interact);
 }
