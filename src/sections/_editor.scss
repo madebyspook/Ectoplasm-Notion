@@ -298,7 +298,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Table — Header row and column cells.
 .notion-app-inner.notion-dark-theme :where(.notion-table-block th) {
-    background-color: var(--spook-bg-tertiary) !important;
+    background-color: var(--spook-bg-secondary) !important;
 }
 
 // Table — Add row/column controls, including the combined corner control.

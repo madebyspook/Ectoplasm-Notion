@@ -69,6 +69,6 @@
 
     // Filter the icon wrapper, preserving image colors and native clipping.
     > div:not(.notion-desktop-drag-area) > span:has(> img) {
-        @include mixins.icon-glow($base-filter: brightness(1));
+        @include mixins.icon-glow();
     }
 }
