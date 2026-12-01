@@ -25,9 +25,15 @@
 
 // Home and Meeting — Filter the wrapper so the icon mask does not clip its glow.
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container [role="tab"][aria-selected] span:has(> span[role="graphics-symbol"])) {
-    @include mixins.icon-glow(var(--spook-icon-filter-lgr), var(--spook-icon-glow-lgr));
+    @include mixins.icon-glow(
+        $color: var(--spook-icon-glow-lgr),
+        $base-filter: var(--spook-icon-filter-lgr)
+    );
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container [role="tab"][aria-selected="true"] span:has(> span[role="graphics-symbol"])) {
-    @include mixins.icon-glow(var(--spook-icon-filter-gra), var(--spook-icon-glow-gra));
+    @include mixins.icon-glow(
+        $color: var(--spook-icon-glow-gra),
+        $base-filter: var(--spook-icon-filter-gra)
+    );
 }

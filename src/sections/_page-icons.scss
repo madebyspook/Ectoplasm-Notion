@@ -11,8 +11,9 @@
         .notion-record-icon img[src^="/icons/"]:is([src$="_#{$filename}.svg"], [src*="_#{$filename}.svg?"])
     ) {
         @include mixins.icon-glow(
-            var(--spook-icon-filter-#{$color}),
-            var(--spook-icon-glow-#{$color})
+            var(--spook-icon-strength-#{$color}),
+            var(--spook-icon-glow-#{$color}),
+            $base-filter: var(--spook-icon-filter-#{$color})
         );
     }
 }
@@ -25,7 +26,10 @@
     .notion-page-content a.notion-page-mention-token svg.page,
     .notion-page-content .notion-page-block .content-editable-void-no-select > a[role="link"] .notion-record-icon svg:is(.page, .pageEmpty)
 ) {
-    @include mixins.icon-glow(var(--spook-icon-filter-lgr));
+    @include mixins.icon-glow(
+        var(--spook-icon-strength-default),
+        $base-filter: var(--spook-icon-filter-lgr)
+    );
 }
 
 // Linkd Icon in Page Titles
@@ -33,5 +37,9 @@
     :is(h1, h2, h3, h4, h5, h6) .notion-page-mention-token
     img[src^="/icons/"]:is([src$="_gray.svg"], [src*="_gray.svg?"])
 ) {
-    @include mixins.icon-glow(var(--spook-icon-filter-gra), var(--spook-icon-glow-gra));
+    @include mixins.icon-glow(
+        var(--spook-icon-strength-gra),
+        var(--spook-icon-glow-gra),
+        $base-filter: var(--spook-icon-filter-gra)
+    );
 }

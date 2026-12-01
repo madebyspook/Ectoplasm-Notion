@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /**
  * @name Ectoplasma
- * @version 1.2.27
+ * @version 1.2.28
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 /* ========================================
@@ -13,26 +13,26 @@
   --spook-cosmic: #4545D9;
   --spook-ice: #00d9f5;
   --spook-plasma: #F044C8;
-  --spook-neon: #C5DAFF;
+  --spook-neon: #D6E5FF;
   /* Surfaces */
-  --spook-bg-primary: #15171c;
-  --spook-bg-secondary: #171b24;
-  --spook-bg-tertiary: #1c222e;
-  --spook-bg-interact: #202b40;
+  --spook-bg-primary: #0F0F14;
+  --spook-bg-secondary: #131620;
+  --spook-bg-tertiary: #1C2230;
+  --spook-bg-interact: #1B2336;
   /* Borders */
-  --spook-border: #243659;
+  --spook-border: #25355B;
   --spook-shadow-raised:
       0 0 0 1px var(--spook-border),
       0 4px 12px -2px rgb(from var(--spook-bg-primary) r g b / 1);
   /* Text palette */
-  --spook-text-primary: #BBD0F2;
+  --spook-text-primary: #CCDCF5;
   --spook-text-secondary: #6A7C99;
   --spook-text-muted: #4F6180;
   /* Colors */
   --spook-gra: oklch(from color-mix(in oklch shorter hue, #7d7a75 65%, var(--spook-electric)) calc(l * 1) c h);
   --spook-bro: oklch(from color-mix(in oklch shorter hue, #9f765a 90%, var(--spook-electric)) calc(l * 1.1) c h);
   --spook-ora: oklch(from color-mix(in oklch shorter hue, #d2802d 85%, var(--spook-electric)) calc(l * 1.1) c h);
-  --spook-yel: oklch(from color-mix(in oklch shorter hue, #cb9e34 85%, var(--spook-electric)) calc(l * 1.1) c h);
+  --spook-yel: oklch(from color-mix(in oklch shorter hue, #cbaa34 90%, var(--spook-electric)) calc(l * 1.1) c h);
   --spook-gre: oklch(from color-mix(in oklch shorter hue, #509467 85%, var(--spook-electric)) calc(l * 1.1) c h);
   --spook-blu: oklch(from color-mix(in oklch shorter hue, #387dc9 75%, var(--spook-electric)) calc(l * 1.1) c h);
   --spook-pur: oklch(from color-mix(in oklch shorter hue, #a040d4 85%, var(--spook-electric)) calc(l * 1.1) c h);
@@ -83,9 +83,9 @@
   /* Select/Status tag backgrounds */
   --spook-tag-bg-def: rgb(from oklch(from color-mix(in oklch shorter hue, #fffff3 0%, var(--spook-electric)) calc(l * 1.2) c h) r g b / 12.24%);
   --spook-tag-bg-gra: rgb(from oklch(from color-mix(in oklch shorter hue, #fffceb 0%, var(--spook-electric)) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
-  --spook-tag-bg-bro: rgb(from oklch(from color-mix(in oklch shorter hue, #ffb884 90%, var(--spook-electric)) calc(l * 0.9) c h) r g b / 36.47%);
+  --spook-tag-bg-bro: rgb(from oklch(from color-mix(in oklch shorter hue, #ffb884 99%, var(--spook-electric)) calc(l * 0.9) c h) r g b / 36.47%);
   --spook-tag-bg-ora: rgb(from oklch(from color-mix(in oklch shorter hue, #ffa047 95%, var(--spook-electric)) calc(l * 1) c h) r g b / 48.24%);
-  --spook-tag-bg-yel: rgb(from oklch(from color-mix(in oklch shorter hue, #ffbc35 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 45.88%);
+  --spook-tag-bg-yel: rgb(from oklch(from color-mix(in oklch shorter hue, #ffe135 95%, var(--spook-electric)) calc(l * 1) c h) r g b / 50.88%);
   --spook-tag-bg-gre: rgb(from oklch(from color-mix(in oklch shorter hue, #71ffaf 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 33.73%);
   --spook-tag-bg-blu: rgb(from oklch(from color-mix(in oklch shorter hue, #51a6ff 75%, var(--spook-electric)) calc(l * 1) c h) r g b / 49.41%);
   --spook-tag-bg-pur: rgb(from oklch(from color-mix(in oklch shorter hue, #d093ff 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 42.75%);
@@ -112,6 +112,17 @@
   --spook-icon-glow-pur: var(--spook-pur);
   --spook-icon-glow-pin: var(--spook-pin);
   --spook-icon-glow-red: var(--spook-red);
+  --spook-icon-strength-default: 0.7;
+  --spook-icon-strength-gra: 1;
+  --spook-icon-strength-lgr: 0.8;
+  --spook-icon-strength-bro: 1;
+  --spook-icon-strength-ora: 1;
+  --spook-icon-strength-yel: 1;
+  --spook-icon-strength-gre: 1;
+  --spook-icon-strength-blu: 1;
+  --spook-icon-strength-pur: 1;
+  --spook-icon-strength-pin: 1;
+  --spook-icon-strength-red: 1;
 }
 
 /* ========================================
@@ -193,11 +204,11 @@
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container [role=tab][aria-selected] span:has(> span[role=graphics-symbol])) {
-  filter: var(--spook-icon-filter-lgr) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-lgr) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-lgr) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-lgr) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * 1))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-lgr) r g b/1)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-lgr) r g b/calc(0.6 * 1))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container [role=tab][aria-selected=true] span:has(> span[role=graphics-symbol])) {
-  filter: var(--spook-icon-filter-gra) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gra) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gra) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-gra) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * 1))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gra) r g b/1)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gra) r g b/calc(0.6 * 1))) !important;
 }
 
 /* ========================================
@@ -209,7 +220,7 @@
 
 .notion-app-inner.notion-dark-theme :where(.notion-page-block h1:not(:empty)) {
   color: var(--spook-neon);
-  text-shadow: 0 0 3px rgb(from var(--spook-electric) r g b/calc(0.6 * 2)), 0 0 8px rgb(from var(--spook-electric) r g b/calc(0.3 * 2));
+  text-shadow: 0 0 3px rgb(from var(--spook-electric) r g b/calc(0.8 * 2)), 0 0 8px rgb(from var(--spook-electric) r g b/calc(0.4 * 2));
 }
 
 /* ========================================
@@ -268,7 +279,7 @@
 .notion-app-inner.notion-dark-theme :where(.notion-page-content [contenteditable=true] span.notion-enable-hover[style*="font-weight:600"]:not(:where(:is(h1, h2, h3, h4, h5, h6) *))) {
   font-weight: 700 !important;
   color: var(--spook-neon);
-  text-shadow: 0 0 3px rgb(from var(--spook-electric) r g b/calc(0.6 * 1)), 0 0 8px rgb(from var(--spook-electric) r g b/calc(0.3 * 1));
+  text-shadow: 0 0 3px rgb(from var(--spook-electric) r g b/calc(0.8 * 1)), 0 0 8px rgb(from var(--spook-electric) r g b/calc(0.4 * 1));
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-inline-code-container > .notion-enable-hover:not([data-notion-highlight]),
@@ -364,7 +375,7 @@
 
 .notion-app-inner.notion-dark-theme :where(.notion-page-content :is(h1, h2, h3, h4, h5, h6):not(:empty)) {
   color: var(--spook-neon);
-  text-shadow: 0 0 3px rgb(from var(--spook-electric) r g b/calc(0.6 * 1)), 0 0 8px rgb(from var(--spook-electric) r g b/calc(0.3 * 1));
+  text-shadow: 0 0 3px rgb(from var(--spook-electric) r g b/calc(0.8 * 1)), 0 0 8px rgb(from var(--spook-electric) r g b/calc(0.4 * 1));
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-page-content [contenteditable=true] span.notion-enable-hover[style*="font-weight:600"]:is(:is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"]) *):not(:where(:is(h1, h2, h3, h4, h5, h6) *)),
@@ -375,7 +386,7 @@
 .notion-app-inner.notion-dark-theme :where(.notion-page-content [contenteditable=true] :is(span.notion-enable-hover[style*="font-weight:600"]:is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"]), :is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"]) span.notion-enable-hover[style*="font-weight:600"], span.notion-enable-hover[style*="font-weight:600"] :is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"])):not(:where(:is(h1, h2, h3, h4, h5, h6) *)),
 .notion-page-content :is(:is(h1, h2, h3, h4, h5, h6):is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"]), :is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"]) :is(h1, h2, h3, h4, h5, h6)):not(:empty),
 .notion-page-content :is(h1, h2, h3, h4, h5, h6) :is([style*="color: var(--c-graTex"], [style*="color:var(--c-graTex"], [style*="color: var(--c-broTex"], [style*="color:var(--c-broTex"], [style*="color: var(--c-oraTex"], [style*="color:var(--c-oraTex"], [style*="color: var(--c-yelTex"], [style*="color:var(--c-yelTex"], [style*="color: var(--c-greTex"], [style*="color:var(--c-greTex"], [style*="color: var(--c-bluTex"], [style*="color:var(--c-bluTex"], [style*="color: var(--c-purTex"], [style*="color:var(--c-purTex"], [style*="color: var(--c-pinTex"], [style*="color:var(--c-pinTex"], [style*="color: var(--c-redTex"], [style*="color:var(--c-redTex"])) {
-  text-shadow: 0 0 3px rgb(from currentColor r g b/calc(0.6 * 1)), 0 0 8px rgb(from currentColor r g b/calc(0.3 * 1));
+  text-shadow: 0 0 3px rgb(from currentColor r g b/calc(0.8 * 1)), 0 0 8px rgb(from currentColor r g b/calc(0.4 * 1));
 }
 
 .notion-app-inner.notion-dark-theme .notion-to_do-block .notion-strikethrough-container {
@@ -418,7 +429,7 @@
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-table-block th) {
-  background-color: var(--spook-bg-tertiary) !important;
+  background-color: var(--spook-bg-secondary) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-table-block [role=button]:has(> div > svg.plusFillSmall)):hover {
@@ -983,43 +994,43 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
    NATIVE SVG PAGE ICONS
    ======================================== */
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_gray.svg"], [src*="_gray.svg?"])) {
-  filter: var(--spook-icon-filter-gra) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gra) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gra) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-gra) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-gra)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gra) r g b/var(--spook-icon-strength-gra))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gra) r g b/calc(0.6 * var(--spook-icon-strength-gra)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_lightgray.svg"], [src*="_lightgray.svg?"])) {
-  filter: var(--spook-icon-filter-lgr) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-lgr) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-lgr) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-lgr) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-lgr)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-lgr) r g b/var(--spook-icon-strength-lgr))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-lgr) r g b/calc(0.6 * var(--spook-icon-strength-lgr)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_brown.svg"], [src*="_brown.svg?"])) {
-  filter: var(--spook-icon-filter-bro) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-bro) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-bro) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-bro) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-bro)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-bro) r g b/var(--spook-icon-strength-bro))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-bro) r g b/calc(0.6 * var(--spook-icon-strength-bro)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_orange.svg"], [src*="_orange.svg?"])) {
-  filter: var(--spook-icon-filter-ora) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-ora) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-ora) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-ora) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-ora)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-ora) r g b/var(--spook-icon-strength-ora))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-ora) r g b/calc(0.6 * var(--spook-icon-strength-ora)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_yellow.svg"], [src*="_yellow.svg?"])) {
-  filter: var(--spook-icon-filter-yel) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-yel) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-yel) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-yel) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-yel)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-yel) r g b/var(--spook-icon-strength-yel))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-yel) r g b/calc(0.6 * var(--spook-icon-strength-yel)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_green.svg"], [src*="_green.svg?"])) {
-  filter: var(--spook-icon-filter-gre) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gre) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gre) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-gre) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-gre)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gre) r g b/var(--spook-icon-strength-gre))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gre) r g b/calc(0.6 * var(--spook-icon-strength-gre)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_blue.svg"], [src*="_blue.svg?"])) {
-  filter: var(--spook-icon-filter-blu) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-blu) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-blu) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-blu) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-blu)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-blu) r g b/var(--spook-icon-strength-blu))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-blu) r g b/calc(0.6 * var(--spook-icon-strength-blu)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_purple.svg"], [src*="_purple.svg?"])) {
-  filter: var(--spook-icon-filter-pur) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-pur) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-pur) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-pur) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-pur)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-pur) r g b/var(--spook-icon-strength-pur))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-pur) r g b/calc(0.6 * var(--spook-icon-strength-pur)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_pink.svg"], [src*="_pink.svg?"])) {
-  filter: var(--spook-icon-filter-pin) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-pin) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-pin) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-pin) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-pin)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-pin) r g b/var(--spook-icon-strength-pin))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-pin) r g b/calc(0.6 * var(--spook-icon-strength-pin)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-record-icon img[src^="/icons/"]:is([src$="_red.svg"], [src*="_red.svg?"])) {
-  filter: var(--spook-icon-filter-red) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-red) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-red) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-red) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-red)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-red) r g b/var(--spook-icon-strength-red))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-red) r g b/calc(0.6 * var(--spook-icon-strength-red)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme .notion-page-content span[style*="vertical-align:text-top"][style*="width:1.25em"] > img[src^="/icons/"],
@@ -1027,11 +1038,11 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 .notion-collection-item .notion-record-icon svg:is(.page, .pageEmpty),
 .notion-page-content a.notion-page-mention-token svg.page,
 .notion-page-content .notion-page-block .content-editable-void-no-select > a[role=link] .notion-record-icon svg:is(.page, .pageEmpty)) {
-  filter: var(--spook-icon-filter-lgr) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-electric) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-electric) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-lgr) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-default)))) drop-shadow(0 0 3px rgb(from var(--spook-electric) r g b/var(--spook-icon-strength-default))) drop-shadow(0 0 8px rgb(from var(--spook-electric) r g b/calc(0.6 * var(--spook-icon-strength-default)))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(:is(h1, h2, h3, h4, h5, h6) .notion-page-mention-token img[src^="/icons/"]:is([src$="_gray.svg"], [src*="_gray.svg?"])) {
-  filter: var(--spook-icon-filter-gra) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gra) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gra) r g b/0.4)) !important;
+  filter: var(--spook-icon-filter-gra) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * var(--spook-icon-strength-gra)))) drop-shadow(0 0 3px rgb(from var(--spook-icon-glow-gra) r g b/var(--spook-icon-strength-gra))) drop-shadow(0 0 8px rgb(from var(--spook-icon-glow-gra) r g b/calc(0.6 * var(--spook-icon-strength-gra)))) !important;
 }
 
 /* ========================================
@@ -1067,7 +1078,7 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 }
 .notion-app-inner.notion-dark-theme :where(.notion-desktop-drag-area:has([role=tablist]),
 .notion-sidebar .notion-desktop-drag-area:not([aria-hidden])) [role=button]:not([aria-disabled=true]):is(:hover, :focus-visible, [aria-expanded=true]) svg {
-  filter: brightness(1.15) contrast(4) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-electric) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-electric) r g b/0.4)) !important;
+  filter: drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * 1))) drop-shadow(0 0 3px rgb(from var(--spook-electric) r g b/1)) drop-shadow(0 0 8px rgb(from var(--spook-electric) r g b/calc(0.6 * 1))) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-virtual-tab[role=tab]) {
@@ -1091,5 +1102,5 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   outline-offset: -1px;
 }
 .notion-app-inner.notion-dark-theme :where(.notion-virtual-tab[role=tab]) > div:not(.notion-desktop-drag-area) > span:has(> img) {
-  filter: brightness(1) drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/0.3)) drop-shadow(0 0 3px rgb(from var(--spook-electric) r g b/0.8)) drop-shadow(0 0 8px rgb(from var(--spook-electric) r g b/0.4)) !important;
+  filter: drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b/calc(0.8 * 1))) drop-shadow(0 0 3px rgb(from var(--spook-electric) r g b/1)) drop-shadow(0 0 8px rgb(from var(--spook-electric) r g b/calc(0.6 * 1))) !important;
 }
