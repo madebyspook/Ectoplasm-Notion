@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /**
  * @name Ectoplasma
- * @version 1.2.28
+ * @version 1.2.29
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 /* ========================================
@@ -19,6 +19,7 @@
   --spook-bg-secondary: #131620;
   --spook-bg-tertiary: #1C2230;
   --spook-bg-interact: #1B2336;
+  --spook-bg-input: var(--spook-bg-primary);
   /* Borders */
   --spook-border: #25355B;
   --spook-shadow-raised:
@@ -262,7 +263,7 @@
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-margin-discussion-item .notion-discussion-input .notion-focusable-within:has(.discussion-input-text-block)) {
-  background-color: var(--spook-bg-primary) !important;
+  background-color: var(--spook-bg-input) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where([style*="--c-shaOutMd"]:has(svg.emojiFacePlusSmall):has(svg.checkmarkSmall):has(svg.ellipsisSmall)) {
@@ -517,11 +518,11 @@
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog] [style*="--ca-bacSecTra"]:has(> input[role=combobox])) {
-  --ca-bacSecTra: var(--spook-bg-secondary);
+  --ca-bacSecTra: var(--spook-bg-input);
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container :is([role=combobox], .notion-scroller)[style*="--ca-tokInpMenIteBac"]:has(input)) {
-  --ca-tokInpMenIteBac: var(--spook-bg-primary);
+  --ca-tokInpMenIteBac: var(--spook-bg-input);
 }
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container :is([role=combobox], .notion-scroller)[style*="--ca-tokInpMenIteBac"]:has(input)) input {
   color: var(--spook-text-secondary);
@@ -531,7 +532,7 @@
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has([style*="--ca-bacSecTra"] svg.collection) [style*="--ca-bacSecTra"]:has(input)) {
-  --ca-bacSecTra: var(--spook-bg-primary);
+  --ca-bacSecTra: var(--spook-bg-input);
 }
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has([style*="--ca-bacSecTra"] svg.collection) [style*="--ca-bacSecTra"]:has(input)) input {
   color: var(--spook-text-secondary);
@@ -547,7 +548,7 @@
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=presentation] > [style*="--ca-bacSecTra"]:has(> input[type=text]):has(svg.infoCircleFill),
 .notion-overlay-container [role=presentation] > [style*="--ca-bacSecTra"]:has(> input[placeholder="Type a new option…"]),
 .notion-overlay-container [role=presentation] > [style*="--ca-bacSecTra"]:has(> div > textarea)) {
-  --ca-bacSecTra: var(--spook-bg-primary);
+  --ca-bacSecTra: var(--spook-bg-input);
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container .notion-media-menu .hide-scrollbar:has(> [role=tablist]) :is([role=tab], [role=button])):hover {
@@ -604,7 +605,7 @@
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(header[role=button] svg.dragHandle) .notion-focusable-within[style*="--ca-bacSecTra"]) {
-  --ca-bacSecTra: var(--spook-bg-primary);
+  --ca-bacSecTra: var(--spook-bg-input);
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(header[role=button] svg.dragHandle) .notion-focusable-within [data-content-editable-leaf][placeholder]:empty)::after {
@@ -661,8 +662,29 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 /* ========================================
    DATABASE CONTROLS
    ======================================== */
-.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block [role=textbox][placeholder][style*="--cl-pagTitPlaTexCol"]:empty) {
+.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block [role=textbox][placeholder][style*="--cl-pagTitPlaTexCol"]:empty,
+.notion-collection_view_page-block > h1[role=textbox][placeholder]:empty) {
   --cl-pagTitPlaTexCol: var(--spook-text-muted);
+}
+
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) :where([style*="--ca-bacSecTra"]:has(> input[placeholder^="Add or link data source"])) {
+  --ca-bacSecTra: var(--spook-bg-input);
+}
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) :where(input[placeholder^="Add or link data source"])::placeholder {
+  color: var(--spook-text-muted);
+  opacity: 1;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) :where([role=button][aria-label=Close]:has(> svg.xMarkSmall)):hover {
+  background-color: var(--spook-bg-interact) !important;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) :where([role=button][aria-label=Close]:has(> svg.xMarkSmall)) {
+  background-color: var(--spook-bg-tertiary) !important;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) :where([role=menu] [role=menuitem]:not([aria-disabled=true])):hover {
+  background-color: var(--spook-bg-interact) !important;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) :where([role=menuitem] [style*="--ca-bacTerTra"]:has(> svg.plusSmall)) {
+  --ca-bacTerTra: var(--spook-bg-tertiary);
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab[aria-selected=true]) {
