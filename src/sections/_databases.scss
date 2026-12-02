@@ -69,6 +69,11 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
 .notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has([role="menuitem"] svg.collectionArrow):has(input[role="switch"])) {
     :where([style*="--ca-bacSecTra"]:has(> input[type="text"])) {
         --ca-bacSecTra: var(--spook-bg-input);
+
+        > input[type="text"]::placeholder {
+            color: var(--spook-text-muted);
+            opacity: 1;
+        }
     }
 
     :where([role="menuitem"], [role="menuitemcheckbox"]):hover {
