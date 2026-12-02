@@ -124,8 +124,18 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     @include mixins.db-hover-button();
 }
 
+// Inline database title — Options button.
+.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block div:has(> [role="textbox"]) [data-popup-origin] > [role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall):not(.notion-collection-view-body *)) {
+    @include mixins.db-hover-button();
+
+    &:where([aria-expanded="true"]) {
+        background-color: var(--spook-bg-interact) !important;
+    }
+}
+
 // Database toolbar — Native fill while a menu or settings panel is open.
 .notion-app-inner.notion-dark-theme :where(
+    .notion-collection-add-view[aria-expanded="true"],
     .notion-collection-filter,
     .notion-collection-sort,
     .notion-collection-automation-edit-view,
@@ -137,6 +147,18 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 // View settings — The dialog is beside the backdrop, not inside it.
 .notion-app-inner.notion-dark-theme :where(.notion-view-settings-popup-background + div [role="dialog"] [role="button"][aria-label="Close"]:has(svg.xMarkSmall)) {
     @include mixins.db-frame-button();
+}
+
+// New view — Name field and placeholder.
+.notion-app-inner.notion-dark-theme :where([role="dialog"][aria-modal]) {
+    :where([style*="--ca-bacSecTra"]:has(> input[placeholder="View name"])) {
+        --ca-bacSecTra: var(--spook-bg-input);
+    }
+
+    :where(input[placeholder="View name"])::placeholder {
+        color: var(--spook-text-muted);
+        opacity: 1;
+    }
 }
 
 // Filter bar — Added filters, Add filter, and Reset.
