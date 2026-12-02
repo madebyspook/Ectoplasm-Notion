@@ -192,7 +192,8 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     .notion-table-view-add-row, // Table View - New Page button
     .notion-table-view div[style*="--ca-borSecTra"] > [role="button"]:has(svg.plusSmall), // New sub-item button
     .notion-table-view-add-column, // Table view — Add column button.
-    .notion-table-view-header-row [role="button"]:has(> svg.plusSmall) // Add property button.
+    .notion-table-view-header-row [role="button"]:has(> svg.plusSmall), // Add property icon button.
+    .notion-table-view-header-row [role="button"][aria-haspopup="dialog"]:has(> svg.plus) // Add property with label.
 ) {
     @include mixins.db-hover-button();
 }

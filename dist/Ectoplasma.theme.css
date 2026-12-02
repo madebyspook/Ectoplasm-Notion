@@ -817,7 +817,8 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 .notion-table-view-add-row,
 .notion-table-view div[style*="--ca-borSecTra"] > [role=button]:has(svg.plusSmall),
 .notion-table-view-add-column,
-.notion-table-view-header-row [role=button]:has(> svg.plusSmall)):hover {
+.notion-table-view-header-row [role=button]:has(> svg.plusSmall),
+.notion-table-view-header-row [role=button][aria-haspopup=dialog]:has(> svg.plus)):hover {
   background-color: var(--spook-bg-interact) !important;
 }
 
