@@ -300,8 +300,11 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     --ca-texDisTra: var(--spook-text-muted);
 }
 
-// Gallery view — Blank page preview.
-.notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]) {
+// Gallery view — Card preview backdrop and blank page preview.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-gallery-view .notion-collection-item > [role="presentation"] > a[role="link"] > div:first-child[style*="z-index:"],
+    .notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]
+) {
     background-color: var(--spook-bg-secondary) !important;
 }
 

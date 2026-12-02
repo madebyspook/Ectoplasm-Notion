@@ -906,7 +906,8 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   --ca-texDisTra: var(--spook-text-muted);
 }
 
-.notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]) {
+.notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item > [role=presentation] > a[role=link] > div:first-child[style*="z-index:"],
+.notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]) {
   background-color: var(--spook-bg-secondary) !important;
 }
 
