@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /**
  * @name Ectoplasma
- * @version 1.2.29
+ * @version 1.2.30
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 /* ========================================
@@ -828,8 +828,16 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   background-color: var(--spook-bg-tertiary) !important;
 }
 
-.notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i])) {
+.notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i]),
+.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]),
+:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)) {
+  background-color: var(--spook-bg-tertiary) !important;
   --c-shaOutMd: var(--spook-shadow-raised);
+}
+.notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i]),
+.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]),
+:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)):has([role=button]:hover) {
+  background-color: var(--spook-bg-interact) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item > div > a[role=link]:hover) {
@@ -856,10 +864,6 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 }
 .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]) [role=button]) {
   background-color: var(--spook-bg-tertiary) !important;
-}
-
-.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"])) {
-  --c-shaOutMd: var(--spook-shadow-raised);
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item > [role=presentation] > a[role=link] > div ~ div) {
@@ -897,10 +901,6 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 }
 .notion-app-inner.notion-dark-theme :where(:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall) [role=button]) {
   background-color: var(--spook-bg-tertiary) !important;
-}
-
-.notion-app-inner.notion-dark-theme :where(:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)) {
-  --c-shaOutMd: var(--spook-shadow-raised);
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-board-view [style*="background-color: var(--ca-bacSecTra)"]:is(.notion-board-group,
