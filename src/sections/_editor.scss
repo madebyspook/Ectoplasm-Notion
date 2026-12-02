@@ -72,7 +72,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Margin comment reply — Input field surface.
 .notion-app-inner.notion-dark-theme :where(.notion-margin-discussion-item .notion-discussion-input .notion-focusable-within:has(.discussion-input-text-block)) {
-    background-color: var(--spook-bg-primary) !important;
+    background-color: var(--spook-bg-input) !important;
 }
 
 // Comment hover toolbar — Shared fill, frame, and button hover.

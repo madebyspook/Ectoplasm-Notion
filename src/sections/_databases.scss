@@ -33,9 +33,36 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
    DATABASE CONTROLS
    ======================================== */
 
-// Inline database — Empty title placeholder.
-.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block [role="textbox"][placeholder][style*="--cl-pagTitPlaTexCol"]:empty) {
+// Inline and full-page databases — Empty title placeholder.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-collection_view-block [role="textbox"][placeholder][style*="--cl-pagTitPlaTexCol"]:empty,
+    .notion-collection_view_page-block > h1[role="textbox"][placeholder]:empty
+) {
     --cl-pagTitPlaTexCol: var(--spook-text-muted);
+}
+
+// New database — Data-source field and actions.
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) {
+    :where([style*="--ca-bacSecTra"]:has(> input[placeholder^="Add or link data source"])) {
+        --ca-bacSecTra: var(--spook-bg-input);
+    }
+
+    :where(input[placeholder^="Add or link data source"])::placeholder {
+        color: var(--spook-text-muted);
+        opacity: 1;
+    }
+
+    :where([role="button"][aria-label="Close"]:has(> svg.xMarkSmall)) {
+        @include mixins.db-frame-button();
+    }
+
+    :where([role="menu"] [role="menuitem"]:not([aria-disabled="true"])) {
+        @include mixins.db-hover-button();
+    }
+
+    :where([role="menuitem"] [style*="--ca-bacTerTra"]:has(> svg.plusSmall)) {
+        --ca-bacTerTra: var(--spook-bg-tertiary);
+    }
 }
 
 // Database — View selected

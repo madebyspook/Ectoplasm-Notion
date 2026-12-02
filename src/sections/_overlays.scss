@@ -75,12 +75,12 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Search field - Background
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role="dialog"] [style*="--ca-bacSecTra"]:has(> input[role="combobox"])) {
-    --ca-bacSecTra: var(--spook-bg-secondary);
+    --ca-bacSecTra: var(--spook-bg-input);
 }
 
 // Add tag — Token-input search surface and text.
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container :is([role="combobox"], .notion-scroller)[style*="--ca-tokInpMenIteBac"]:has(input)) {
-    --ca-tokInpMenIteBac: var(--spook-bg-primary);
+    --ca-tokInpMenIteBac: var(--spook-bg-input);
 
     input {
         color: var(--spook-text-secondary);
@@ -90,7 +90,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Add sub-page — Search surface and text.
 .notion-app-inner.notion-dark-theme :where(#{$sub-page-picker} [style*="--ca-bacSecTra"]:has(input)) {
-    --ca-bacSecTra: var(--spook-bg-primary);
+    --ca-bacSecTra: var(--spook-bg-input);
 
     input {
         color: var(--spook-text-secondary);
@@ -109,7 +109,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
     .notion-overlay-container [role="presentation"] > [style*="--ca-bacSecTra"]:has(> input[placeholder="Type a new option…"]),
     .notion-overlay-container [role="presentation"] > [style*="--ca-bacSecTra"]:has(> div > textarea)
 ) {
-    --ca-bacSecTra: var(--spook-bg-primary);
+    --ca-bacSecTra: var(--spook-bg-input);
 }
 
 // Icon picker — Header tabs and Remove action.
@@ -170,7 +170,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Confirmation and variable editors match Insert block's native dark field surface.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} .notion-focusable-within[style*="--ca-bacSecTra"]) {
-    --ca-bacSecTra: var(--spook-bg-primary);
+    --ca-bacSecTra: var(--spook-bg-input);
 }
 
 // Insert block placeholders use generated text and may inherit a text-fill color.
