@@ -202,9 +202,18 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     @include mixins.db-frame-button();
 }
 
-// Table row hover buttons outline
-.notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i])) {
+// Database action frames — Match the button fill through the outer padding.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i]),
+    .notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"]),
+    :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)
+) {
+    background-color: var(--spook-bg-tertiary) !important;
     --c-shaOutMd: var(--spook-shadow-raised);
+
+    &:has([role="button"]:hover) {
+        background-color: var(--spook-bg-interact) !important;
+    }
 }
 
 
@@ -242,10 +251,6 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
  // List view — Row Edit button
  .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"]) [role="button"]) {
     @include mixins.db-frame-button();
-}
-// List view — Row Edit button  outline
-.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"])) {
-    --c-shaOutMd: var(--spook-shadow-raised);
 }
 
 
@@ -288,10 +293,6 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
 // Gallery and Board views — Card Edit and More buttons.
  .notion-app-inner.notion-dark-theme :where(:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall) [role="button"]) {
     @include mixins.db-frame-button();
-}
-// Gallery and Board views — Card Edit and More action outline.
-.notion-app-inner.notion-dark-theme :where(:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)) {
-    --c-shaOutMd: var(--spook-shadow-raised);
 }
 
 
