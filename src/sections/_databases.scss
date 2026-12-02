@@ -2,7 +2,7 @@
 @use '../abstracts/colors';
 
 $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller > [data-popup-origin] > [role="button"] svg.plusSmall)';
-$list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role="button"][style*="--c-bacInt"]), .quickActionContainer:has([role="button"] > svg.peekSide))';
+$list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role="button"][style*="--c-bacInt"]), .quickActionContainer:has([role="button"] > svg:is(.peekSide, .peekCenter)))';
 
 /* ========================================
    DATABASE PAGE

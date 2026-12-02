@@ -17,7 +17,7 @@
   /* Surfaces */
   --spook-bg-primary: #0F0F14;
   --spook-bg-secondary: #131620;
-  --spook-bg-tertiary: #1C2230;
+  --spook-bg-tertiary: #171B27;
   --spook-bg-interact: #1B2336;
   --spook-bg-input: var(--spook-bg-primary);
   /* Borders */
@@ -847,13 +847,13 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i]),
-.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)),
+.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg:is(.peekSide, .peekCenter))),
 :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)) {
   background-color: var(--spook-bg-tertiary) !important;
   --c-shaOutMd: var(--spook-shadow-raised);
 }
 .notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i]),
-.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)),
+.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg:is(.peekSide, .peekCenter))),
 :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)):has([role=button]:hover) {
   background-color: var(--spook-bg-interact) !important;
 }
@@ -877,10 +877,10 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   background-color: var(--spook-bg-interact) !important;
 }
 
-.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)) [role=button]):hover {
+.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg:is(.peekSide, .peekCenter))) [role=button]):hover {
   background-color: var(--spook-bg-interact) !important;
 }
-.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)) [role=button]) {
+.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg:is(.peekSide, .peekCenter))) [role=button]) {
   background-color: var(--spook-bg-tertiary) !important;
 }
 
