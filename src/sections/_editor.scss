@@ -30,6 +30,19 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     @include mixins.db-hover-button();
 }
 
+// Page cover toolbar.
+.notion-app-inner.notion-dark-theme :where(
+    .content-editable-void-no-select > div:has(.notion-page-cover) > div > div[style*="--c-bacEle"][style*="--c-shaOutMd"]
+) {
+    --c-bacEle: var(--spook-bg-tertiary);
+    --c-shaOutMd: var(--spook-shadow-raised);
+
+    > [role="button"],
+    > [data-popup-origin] > [role="button"] {
+        @include mixins.db-hover-button();
+    }
+}
+
 // Block actions — Add block, drag handle, and the floating comment button.
 .notion-app-inner.notion-dark-theme :where(
     .notion-block-add-button,
