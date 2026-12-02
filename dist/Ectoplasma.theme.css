@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /**
  * @name Ectoplasma
- * @version 1.2.31
+ * @version 1.2.32
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 /* ========================================
@@ -761,7 +761,15 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   background-color: var(--spook-bg-interact) !important;
 }
 
-.notion-app-inner.notion-dark-theme :where(.notion-collection-filter,
+.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block div:has(> [role=textbox]) [data-popup-origin] > [role=button][aria-haspopup=dialog]:has(> svg.ellipsisSmall):not(.notion-collection-view-body *)):hover {
+  background-color: var(--spook-bg-interact) !important;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block div:has(> [role=textbox]) [data-popup-origin] > [role=button][aria-haspopup=dialog]:has(> svg.ellipsisSmall):not(.notion-collection-view-body *)):where([aria-expanded=true]) {
+  background-color: var(--spook-bg-interact) !important;
+}
+
+.notion-app-inner.notion-dark-theme :where(.notion-collection-add-view[aria-expanded=true],
+.notion-collection-filter,
 .notion-collection-sort,
 .notion-collection-automation-edit-view,
 .notion-collection-edit-view) {
@@ -773,6 +781,14 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 }
 .notion-app-inner.notion-dark-theme :where(.notion-view-settings-popup-background + div [role=dialog] [role=button][aria-label=Close]:has(svg.xMarkSmall)) {
   background-color: var(--spook-bg-tertiary) !important;
+}
+
+.notion-app-inner.notion-dark-theme :where([role=dialog][aria-modal]) :where([style*="--ca-bacSecTra"]:has(> input[placeholder="View name"])) {
+  --ca-bacSecTra: var(--spook-bg-input);
+}
+.notion-app-inner.notion-dark-theme :where([role=dialog][aria-modal]) :where(input[placeholder="View name"])::placeholder {
+  color: var(--spook-text-muted);
+  opacity: 1;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-collection_view-block [role=button]:has(.notion-scroller > [data-popup-origin] > [role=button] svg.plusSmall) .notion-scroller [role=button],
