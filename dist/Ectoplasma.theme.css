@@ -570,6 +570,13 @@
   --c-bacEle: var(--spook-bg-tertiary);
 }
 
+.notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(.automation-list-item-base-step svg.cursorClick)) :where(.automation-list-item-base-step[style*="--c-bacEle"]) {
+  --c-bacEle: var(--spook-bg-secondary);
+}
+.notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(.automation-list-item-base-step svg.cursorClick)) :where(.automation-list-item-icon > [style*="--ca-bacTerTra"]:has(> svg)) {
+  --ca-bacTerTra: var(--spook-bg-secondary);
+}
+
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(header[role=button] svg.dragHandle) [style*=box-shadow][style*="--c-borSec"]:has(> [data-popup-origin] > [role=button])) {
   --c-bacEle: var(--spook-bg-tertiary);
   box-shadow: var(--spook-shadow-raised) !important;
