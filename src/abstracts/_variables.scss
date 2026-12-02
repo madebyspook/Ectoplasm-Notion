@@ -15,7 +15,7 @@
     /* Surfaces */
     --spook-bg-primary:   #0F0F14; // Application/editor and tooltip backgrounds; Default-button hover base.
     --spook-bg-secondary: #131620; // Sidebar, peek and desktop Tab Bar surfaces; custom-button hover darkening.
-    --spook-bg-tertiary:  #1C2230; // Menus, help, code/database controls, template banner, starter pills and workspace badge.
+    --spook-bg-tertiary:  #171B27; // Menus, help, code/database controls, template banner, starter pills and workspace badge.
     --spook-bg-interact:  #1B2336; // Used for hover and select backgrounds
     --spook-bg-input:     var(--spook-bg-primary);
 
@@ -72,20 +72,20 @@
     /* Select/Status tag text */
     --spook-tag-text-default: color-mix(in srgb, var(--spook-text-gra) 20%, var(--spook-text-primary));
     @each $color in colors.$colors {
-        --spook-tag-text-#{$color}: color-mix(in srgb, var(--spook-text-#{$color}) 20%, var(--spook-text-primary));
+        --spook-tag-text-#{$color}: color-mix(in srgb, var(--spook-text-#{$color}) 25%, var(--spook-text-primary));
     }
 
     /* Select/Status tag backgrounds */
     --spook-tag-bg-def: rgb(from oklch(from color-mix(in oklch shorter hue, #fffff3 0%, var(--spook-electric)) calc(l * 1.2) c h) r g b / 12.24%);
     --spook-tag-bg-gra: rgb(from oklch(from color-mix(in oklch shorter hue, #fffceb 0%, var(--spook-electric)) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
-    --spook-tag-bg-bro: rgb(from oklch(from color-mix(in oklch shorter hue, #ffb884 99%, var(--spook-electric)) calc(l * 0.9) c h) r g b / 36.47%);
-    --spook-tag-bg-ora: rgb(from oklch(from color-mix(in oklch shorter hue, #ffa047 95%, var(--spook-electric)) calc(l * 1) c h) r g b / 48.24%);
-    --spook-tag-bg-yel: rgb(from oklch(from color-mix(in oklch shorter hue, #ffe135 95%, var(--spook-electric)) calc(l * 1) c h) r g b / 50.88%);
-    --spook-tag-bg-gre: rgb(from oklch(from color-mix(in oklch shorter hue, #71ffaf 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 33.73%);
-    --spook-tag-bg-blu: rgb(from oklch(from color-mix(in oklch shorter hue, #51a6ff 75%, var(--spook-electric)) calc(l * 1) c h) r g b / 49.41%);
-    --spook-tag-bg-pur: rgb(from oklch(from color-mix(in oklch shorter hue, #d093ff 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 42.75%);
-    --spook-tag-bg-pin: rgb(from oklch(from color-mix(in oklch shorter hue, #ff85c0 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 42.75%);
-    --spook-tag-bg-red: rgb(from oklch(from color-mix(in oklch shorter hue, #ff7469 90%, var(--spook-electric)) calc(l * 1) c h) r g b / 52.55%);
+    --spook-tag-bg-bro: rgb(from var(--spook-bro) r g b / 66%);
+    --spook-tag-bg-ora: rgb(from var(--spook-ora) r g b / 66%);
+    --spook-tag-bg-yel: rgb(from var(--spook-yel) r g b / 66%);
+    --spook-tag-bg-gre: rgb(from var(--spook-gre) r g b / 66%);
+    --spook-tag-bg-blu: rgb(from var(--spook-blu) r g b / 66%);
+    --spook-tag-bg-pur: rgb(from var(--spook-pur) r g b / 66%);
+    --spook-tag-bg-pin: rgb(from var(--spook-pin) r g b / 66%);
+    --spook-tag-bg-red: rgb(from var(--spook-red) r g b / 66%);
 
     /* Native SVG icon colors */
     --spook-icon-filter-gra: brightness(0) saturate(100%) invert(83%) sepia(12%) saturate(550%) hue-rotate(180deg) brightness(105%);

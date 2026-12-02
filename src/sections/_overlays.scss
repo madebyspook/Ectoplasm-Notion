@@ -135,6 +135,29 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
     --c-bacEle: var(--spook-bg-tertiary);
 }
 
+// Button edit modal — Step cards and controls.
+.notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role="dialog"]:has(.automation-list-item-base-step svg.cursorClick)) {
+    :where(.automation-list-item-base-step[style*="--c-bacEle"]) {
+        --c-bacEle: var(--spook-bg-secondary);
+    }
+
+    :where(.automation-list-item-icon > [style*="--ca-bacTerTra"]:has(> svg)) {
+        --ca-bacTerTra: var(--spook-bg-secondary);
+    }
+
+    :where(footer [role="button"][aria-haspopup="dialog"][aria-label="Add action"]) {
+        --ca-outButHovBac: var(--spook-bg-interact);
+    }
+
+    :where(.automation-list-item-base-step [role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall)) {
+        @include mixins.db-hover-button();
+    }
+
+    :where(.automation-list-item-base-step .notion-focusable-within[style*="background-color: var(--c-palGra50)"]:has([data-content-editable-leaf])) {
+        background-color: var(--spook-bg-input) !important;
+    }
+}
+
 // Action hover toolbar — The frame uses an inline shadow rather than a shadow token.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} [style*="box-shadow"][style*="--c-borSec"]:has(> [data-popup-origin] > [role="button"])) {
     --c-bacEle: var(--spook-bg-tertiary);

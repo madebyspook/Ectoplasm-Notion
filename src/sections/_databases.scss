@@ -2,6 +2,8 @@
 @use '../abstracts/colors';
 
 $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller > [data-popup-origin] > [role="button"] svg.plusSmall)';
+$table-row-action-frame: '.notion-table-view-cell [style*="--c-shaOutMd"]:is(:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i]), .quickActionContainer:has([role="button"] > svg:is(.peekCenter, .duplicateSmall)))';
+$list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role="button"][style*="--c-bacInt"]), .quickActionContainer:has([role="button"] > svg:is(.peekSide, .peekCenter)))';
 
 /* ========================================
    DATABASE PAGE
@@ -62,6 +64,26 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
 
     :where([role="menuitem"] [style*="--ca-bacTerTra"]:has(> svg.plusSmall)) {
         --ca-bacTerTra: var(--spook-bg-tertiary);
+    }
+}
+
+// New relation — Name fields, menu rows, and Close button.
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has([role="menuitem"] svg.collectionArrow):has(input[role="switch"])) {
+    :where([style*="--ca-bacSecTra"]:has(> input[type="text"])) {
+        --ca-bacSecTra: var(--spook-bg-input);
+
+        > input[type="text"]::placeholder {
+            color: var(--spook-text-muted);
+            opacity: 1;
+        }
+    }
+
+    :where([role="menuitem"], [role="menuitemcheckbox"]):hover {
+        background-color: var(--spook-bg-interact) !important;
+    }
+
+    :where([role="button"][aria-label="Close"]:has(> svg.xMarkSmall)) {
+        @include mixins.db-frame-button();
     }
 }
 
@@ -192,20 +214,21 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     .notion-table-view-add-row, // Table View - New Page button
     .notion-table-view div[style*="--ca-borSecTra"] > [role="button"]:has(svg.plusSmall), // New sub-item button
     .notion-table-view-add-column, // Table view — Add column button.
-    .notion-table-view-header-row [role="button"]:has(> svg.plusSmall) // Add property button.
+    .notion-table-view-header-row [role="button"]:has(> svg.plusSmall), // Add property icon button.
+    .notion-table-view-header-row [role="button"][aria-haspopup="dialog"]:has(> svg.plus) // Add property with label.
 ) {
     @include mixins.db-hover-button();
 }
 
 // Table row hover buttons
-.notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i]) [role="button"]) {
+.notion-app-inner.notion-dark-theme :where(#{$table-row-action-frame} [role="button"]) {
     @include mixins.db-frame-button();
 }
 
 // Database action frames — Match the button fill through the outer padding.
 .notion-app-inner.notion-dark-theme :where(
-    .notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i]),
-    .notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"]),
+    #{$table-row-action-frame},
+    #{$list-row-action-frame},
     :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)
 ) {
     background-color: var(--spook-bg-tertiary) !important;
@@ -248,8 +271,23 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     @include mixins.db-hover-button();
 }
 
- // List view — Row Edit button
- .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"]) [role="button"]) {
+// List view — Load more and its options button.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-list-view > .notion-collection_view-block [role="button"]:has(> svg.arrowStraightDownSmall):not(.notion-collection-item *)
+) {
+    @include mixins.db-hover-button();
+
+    &:hover:where(:has(> div > [role="button"][aria-haspopup="dialog"]:hover > svg.ellipsisSmall)) {
+        background-color: transparent !important;
+    }
+
+    > div > :where([role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall)) {
+        @include mixins.db-hover-button();
+    }
+}
+
+// List view — Row Edit and Open buttons.
+.notion-app-inner.notion-dark-theme :where(#{$list-row-action-frame} [role="button"]) {
     @include mixins.db-frame-button();
 }
 
@@ -278,8 +316,11 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     --ca-texDisTra: var(--spook-text-muted);
 }
 
-// Gallery view — Blank page preview.
-.notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]) {
+// Gallery view — Card preview backdrop and blank page preview.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-gallery-view .notion-collection-item > [role="presentation"] > a[role="link"] > div:first-child[style*="z-index:"],
+    .notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]
+) {
     background-color: var(--spook-bg-secondary) !important;
 }
 
