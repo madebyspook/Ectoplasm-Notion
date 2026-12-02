@@ -65,6 +65,21 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     }
 }
 
+// New relation — Name fields, menu rows, and Close button.
+.notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has([role="menuitem"] svg.collectionArrow):has(input[role="switch"])) {
+    :where([style*="--ca-bacSecTra"]:has(> input[type="text"])) {
+        --ca-bacSecTra: var(--spook-bg-input);
+    }
+
+    :where([role="menuitem"], [role="menuitemcheckbox"]):hover {
+        background-color: var(--spook-bg-interact) !important;
+    }
+
+    :where([role="button"][aria-label="Close"]:has(> svg.xMarkSmall)) {
+        @include mixins.db-frame-button();
+    }
+}
+
 // Database — View selected
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab[aria-selected="true"]) {
     background-color: var(--spook-bg-interact) !important;
