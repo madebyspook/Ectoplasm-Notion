@@ -270,6 +270,21 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     @include mixins.db-hover-button();
 }
 
+// List view — Load more and its options button.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-list-view > .notion-collection_view-block [role="button"]:has(> svg.arrowStraightDownSmall):not(.notion-collection-item *)
+) {
+    @include mixins.db-hover-button();
+
+    &:hover:where(:has(> div > [role="button"][aria-haspopup="dialog"]:hover > svg.ellipsisSmall)) {
+        background-color: transparent !important;
+    }
+
+    > div > :where([role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall)) {
+        @include mixins.db-hover-button();
+    }
+}
+
 // List view — Row Edit and Open buttons.
 .notion-app-inner.notion-dark-theme :where(#{$list-row-action-frame} [role="button"]) {
     @include mixins.db-frame-button();

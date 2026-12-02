@@ -893,6 +893,16 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   background-color: var(--spook-bg-interact) !important;
 }
 
+.notion-app-inner.notion-dark-theme :where(.notion-list-view > .notion-collection_view-block [role=button]:has(> svg.arrowStraightDownSmall):not(.notion-collection-item *)):hover {
+  background-color: var(--spook-bg-interact) !important;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-list-view > .notion-collection_view-block [role=button]:has(> svg.arrowStraightDownSmall):not(.notion-collection-item *)):hover:where(:has(> div > [role=button][aria-haspopup=dialog]:hover > svg.ellipsisSmall)) {
+  background-color: transparent !important;
+}
+.notion-app-inner.notion-dark-theme :where(.notion-list-view > .notion-collection_view-block [role=button]:has(> svg.arrowStraightDownSmall):not(.notion-collection-item *)) > div > :where([role=button][aria-haspopup=dialog]:has(> svg.ellipsisSmall)):hover {
+  background-color: var(--spook-bg-interact) !important;
+}
+
 .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg:is(.peekSide, .peekCenter))) [role=button]):hover {
   background-color: var(--spook-bg-interact) !important;
 }
