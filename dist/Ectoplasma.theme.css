@@ -847,13 +847,13 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i]),
-.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]),
+.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)),
 :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)) {
   background-color: var(--spook-bg-tertiary) !important;
   --c-shaOutMd: var(--spook-shadow-raised);
 }
 .notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role=button][aria-label*=comment i]),
-.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]),
+.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)),
 :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)):has([role=button]:hover) {
   background-color: var(--spook-bg-interact) !important;
 }
@@ -877,10 +877,10 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   background-color: var(--spook-bg-interact) !important;
 }
 
-.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]) [role=button]):hover {
+.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)) [role=button]):hover {
   background-color: var(--spook-bg-interact) !important;
 }
-.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role=button][style*="--c-bacInt"]) [role=button]) {
+.notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role=button][style*="--c-bacInt"]), .quickActionContainer:has([role=button] > svg.peekSide)) [role=button]) {
   background-color: var(--spook-bg-tertiary) !important;
 }
 

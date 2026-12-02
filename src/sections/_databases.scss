@@ -2,6 +2,7 @@
 @use '../abstracts/colors';
 
 $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller > [data-popup-origin] > [role="button"] svg.plusSmall)';
+$list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:is(:has([role="button"][style*="--c-bacInt"]), .quickActionContainer:has([role="button"] > svg.peekSide))';
 
 /* ========================================
    DATABASE PAGE
@@ -226,7 +227,7 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
 // Database action frames — Match the button fill through the outer padding.
 .notion-app-inner.notion-dark-theme :where(
     .notion-table-view-cell [style*="--c-shaOutMd"]:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i]),
-    .notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"]),
+    #{$list-row-action-frame},
     :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)
 ) {
     background-color: var(--spook-bg-tertiary) !important;
@@ -269,8 +270,8 @@ $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller
     @include mixins.db-hover-button();
 }
 
- // List view — Row Edit button
- .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [style*="--c-shaOutMd"]:has([role="button"][style*="--c-bacInt"]) [role="button"]) {
+// List view — Row Edit and Open buttons.
+.notion-app-inner.notion-dark-theme :where(#{$list-row-action-frame} [role="button"]) {
     @include mixins.db-frame-button();
 }
 
