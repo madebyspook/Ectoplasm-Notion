@@ -579,6 +579,9 @@
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(.automation-list-item-base-step svg.cursorClick)) :where(footer [role=button][aria-haspopup=dialog][aria-label="Add action"]) {
   --ca-outButHovBac: var(--spook-bg-interact);
 }
+.notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(.automation-list-item-base-step svg.cursorClick)) :where(.automation-list-item-base-step [role=button][aria-haspopup=dialog]:has(> svg.ellipsisSmall)):hover {
+  background-color: var(--spook-bg-interact) !important;
+}
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role=dialog]:has(.automation-list-item-base-step svg.cursorClick)) :where(.automation-list-item-base-step .notion-focusable-within[style*="background-color: var(--c-palGra50)"]:has([data-content-editable-leaf])) {
   background-color: var(--spook-bg-input) !important;
 }
