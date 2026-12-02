@@ -72,26 +72,26 @@
   --spook-button-hover-red: color-mix(in srgb, var(--spook-bg-red) 70%, var(--spook-bg-secondary));
   /* Select/Status tag text */
   --spook-tag-text-default: color-mix(in srgb, var(--spook-text-gra) 20%, var(--spook-text-primary));
-  --spook-tag-text-gra: color-mix(in srgb, var(--spook-text-gra) 20%, var(--spook-text-primary));
-  --spook-tag-text-bro: color-mix(in srgb, var(--spook-text-bro) 20%, var(--spook-text-primary));
-  --spook-tag-text-ora: color-mix(in srgb, var(--spook-text-ora) 20%, var(--spook-text-primary));
-  --spook-tag-text-yel: color-mix(in srgb, var(--spook-text-yel) 20%, var(--spook-text-primary));
-  --spook-tag-text-gre: color-mix(in srgb, var(--spook-text-gre) 20%, var(--spook-text-primary));
-  --spook-tag-text-blu: color-mix(in srgb, var(--spook-text-blu) 20%, var(--spook-text-primary));
-  --spook-tag-text-pur: color-mix(in srgb, var(--spook-text-pur) 20%, var(--spook-text-primary));
-  --spook-tag-text-pin: color-mix(in srgb, var(--spook-text-pin) 20%, var(--spook-text-primary));
-  --spook-tag-text-red: color-mix(in srgb, var(--spook-text-red) 20%, var(--spook-text-primary));
+  --spook-tag-text-gra: color-mix(in srgb, var(--spook-text-gra) 25%, var(--spook-text-primary));
+  --spook-tag-text-bro: color-mix(in srgb, var(--spook-text-bro) 25%, var(--spook-text-primary));
+  --spook-tag-text-ora: color-mix(in srgb, var(--spook-text-ora) 25%, var(--spook-text-primary));
+  --spook-tag-text-yel: color-mix(in srgb, var(--spook-text-yel) 25%, var(--spook-text-primary));
+  --spook-tag-text-gre: color-mix(in srgb, var(--spook-text-gre) 25%, var(--spook-text-primary));
+  --spook-tag-text-blu: color-mix(in srgb, var(--spook-text-blu) 25%, var(--spook-text-primary));
+  --spook-tag-text-pur: color-mix(in srgb, var(--spook-text-pur) 25%, var(--spook-text-primary));
+  --spook-tag-text-pin: color-mix(in srgb, var(--spook-text-pin) 25%, var(--spook-text-primary));
+  --spook-tag-text-red: color-mix(in srgb, var(--spook-text-red) 25%, var(--spook-text-primary));
   /* Select/Status tag backgrounds */
   --spook-tag-bg-def: rgb(from oklch(from color-mix(in oklch shorter hue, #fffff3 0%, var(--spook-electric)) calc(l * 1.2) c h) r g b / 12.24%);
   --spook-tag-bg-gra: rgb(from oklch(from color-mix(in oklch shorter hue, #fffceb 0%, var(--spook-electric)) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
-  --spook-tag-bg-bro: rgb(from oklch(from color-mix(in oklch shorter hue, #ffb884 99%, var(--spook-electric)) calc(l * 0.9) c h) r g b / 36.47%);
-  --spook-tag-bg-ora: rgb(from oklch(from color-mix(in oklch shorter hue, #ffa047 95%, var(--spook-electric)) calc(l * 1) c h) r g b / 48.24%);
-  --spook-tag-bg-yel: rgb(from oklch(from color-mix(in oklch shorter hue, #ffe135 95%, var(--spook-electric)) calc(l * 1) c h) r g b / 50.88%);
-  --spook-tag-bg-gre: rgb(from oklch(from color-mix(in oklch shorter hue, #71ffaf 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 33.73%);
-  --spook-tag-bg-blu: rgb(from oklch(from color-mix(in oklch shorter hue, #51a6ff 75%, var(--spook-electric)) calc(l * 1) c h) r g b / 49.41%);
-  --spook-tag-bg-pur: rgb(from oklch(from color-mix(in oklch shorter hue, #d093ff 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 42.75%);
-  --spook-tag-bg-pin: rgb(from oklch(from color-mix(in oklch shorter hue, #ff85c0 85%, var(--spook-electric)) calc(l * 1) c h) r g b / 42.75%);
-  --spook-tag-bg-red: rgb(from oklch(from color-mix(in oklch shorter hue, #ff7469 90%, var(--spook-electric)) calc(l * 1) c h) r g b / 52.55%);
+  --spook-tag-bg-bro: rgb(from var(--spook-bro) r g b / 66%);
+  --spook-tag-bg-ora: rgb(from var(--spook-ora) r g b / 66%);
+  --spook-tag-bg-yel: rgb(from var(--spook-yel) r g b / 66%);
+  --spook-tag-bg-gre: rgb(from var(--spook-gre) r g b / 66%);
+  --spook-tag-bg-blu: rgb(from var(--spook-blu) r g b / 66%);
+  --spook-tag-bg-pur: rgb(from var(--spook-pur) r g b / 66%);
+  --spook-tag-bg-pin: rgb(from var(--spook-pin) r g b / 66%);
+  --spook-tag-bg-red: rgb(from var(--spook-red) r g b / 66%);
   /* Native SVG icon colors */
   --spook-icon-filter-gra: brightness(0) saturate(100%) invert(83%) sepia(12%) saturate(550%) hue-rotate(180deg) brightness(105%);
   --spook-icon-filter-lgr: brightness(0) saturate(100%) invert(36%) sepia(18%) saturate(700%) hue-rotate(178deg) brightness(120%);
