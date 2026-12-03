@@ -92,8 +92,11 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     background-color: var(--spook-bg-interact) !important;
 }
 
-// Database - View Hover
-.notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab):where(:hover) {
+// Database — View hover and inactive tab with its menu open.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-collection-view-tab:hover,
+    .notion-collection-view-tab[aria-selected="false"][aria-expanded="true"]
+) {
     background-color: var(--spook-bg-interact) !important;
 }
 
