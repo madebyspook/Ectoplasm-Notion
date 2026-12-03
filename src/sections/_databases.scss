@@ -87,16 +87,8 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     }
 }
 
-// Database — View selected
-.notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab[aria-selected="true"]) {
-    background-color: var(--spook-bg-interact) !important;
-}
-
-// Database — View hover and inactive tab with its menu open.
-.notion-app-inner.notion-dark-theme :where(
-    .notion-collection-view-tab:hover,
-    .notion-collection-view-tab[aria-selected="false"][aria-expanded="true"]
-) {
+// Database view tabs — Hover, selection, and the inactive tab's context menu.
+.notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab:is(:hover, [aria-selected="true"], [aria-selected="false"][aria-expanded="true"])) {
     background-color: var(--spook-bg-interact) !important;
 }
 
@@ -116,7 +108,6 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 .notion-app-inner.notion-dark-theme :where(
     .notion-collection-add-view,
     .notion-frame div:has(> a[role="link"] svg.arrowDiagonalUpRight) > div [role="button"][aria-haspopup="dialog"]:has(svg.ellipsisSmall),
-    .notion-collection_view-block:has(.notion-collection-view-tab[aria-selected="true"] svg.viewTimeline) [role="button"][aria-haspopup="dialog"][style*="--ca-graBacIntTra"], // Timeline view — No Date button
     .notion-collection-filter,
     .notion-collection-sort,
     .notion-collection-automation-edit-view,
@@ -127,13 +118,13 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     @include mixins.db-hover-button();
 }
 
-// Inline database title — Options button.
-.notion-app-inner.notion-dark-theme :where(.notion-collection_view-block div:has(> [role="textbox"]) [data-popup-origin] > [role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall):not(.notion-collection-view-body *)) {
-    @include mixins.db-hover-button();
-
-    &:where([aria-expanded="true"]) {
-        background-color: var(--spook-bg-interact) !important;
-    }
+// Database header menus — Inline title options, compact view picker, and Timeline scale.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-collection_view-block div:has(> [role="textbox"]) [data-popup-origin] > [role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall):not(.notion-collection-view-body *),
+    .notion-collection_view-block [role="button"] .notion-scroller [data-popup-origin] > div > [role="button"][aria-haspopup="dialog"]:has(> svg.arrowChevronSingleDownSmall):not(.notion-collection-view-body *),
+    .notion-collection_view-block:has(.notion-collection-view-tab[aria-selected="true"] svg.viewTimeline) [role="button"][aria-haspopup="dialog"][style*="--ca-graBacIntTra"]
+) {
+    @include mixins.db-hover-button($highlight-open-menu: true);
 }
 
 // Database toolbar — Native fill while a menu or settings panel is open.
@@ -238,11 +229,17 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-table-view-cell [role="button"]:has(svg.arrowCaretDownFillSmall), // Table view — Select/Status dropdown and pill interaction areas.
     .notion-table-view-add-row, // Table View - New Page button
     .notion-table-view div[style*="--ca-borSecTra"] > [role="button"]:has(svg.plusSmall), // New sub-item button
-    .notion-table-view-add-column, // Table view — Add column button.
-    .notion-table-view-header-row [role="button"]:has(> svg.plusSmall), // Add property icon button.
-    .notion-table-view-header-row [role="button"][aria-haspopup="dialog"]:has(> svg.plus) // Add property with label.
+    .notion-table-view-add-column // Table view — Add column button.
 ) {
     @include mixins.db-hover-button();
+}
+
+// Table view — Add property icon and labeled buttons.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-table-view-header-row [role="button"]:has(> svg.plusSmall),
+    .notion-table-view-header-row [role="button"][aria-haspopup="dialog"]:has(> svg.plus)
+) {
+    @include mixins.db-hover-button($highlight-open-menu: true);
 }
 
 // Table row hover buttons
