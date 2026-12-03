@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /**
  * @name Ectoplasma
- * @version 1.2.32
+ * @version 1.2.33
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 /* ========================================
@@ -733,7 +733,8 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
   background-color: var(--spook-bg-interact) !important;
 }
 
-.notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab):where(:hover) {
+.notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab:hover,
+.notion-collection-view-tab[aria-selected=false][aria-expanded=true]) {
   background-color: var(--spook-bg-interact) !important;
 }
 
