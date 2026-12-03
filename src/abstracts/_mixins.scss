@@ -21,13 +21,19 @@
 }
 
 
-@mixin db-hover-button() {
-    &:hover {
+@mixin db-hover-button($highlight-open-menu: false) {
+    $state: ':hover';
+
+    @if $highlight-open-menu {
+        $state: ':is(:hover, [aria-haspopup][aria-expanded="true"])';
+    }
+
+    &#{$state} {
         background-color: var(--spook-bg-interact) !important;
     }
 }
 
-@mixin db-frame-button($background: var(--spook-bg-tertiary)) {
-    @include db-hover-button();
+@mixin db-frame-button($background: var(--spook-bg-tertiary), $highlight-open-menu: false) {
+    @include db-hover-button($highlight-open-menu);
     background-color: $background !important;
 }

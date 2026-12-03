@@ -30,6 +30,11 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     @include mixins.db-hover-button();
 }
 
+// Page header — Share and More use the native fill on hover and while open.
+.notion-app-inner.notion-dark-theme :where(.notion-topbar :is(.notion-topbar-share-menu, .notion-topbar-more-button)[aria-haspopup="dialog"]) {
+    --ca-bacIntTra: var(--spook-bg-interact);
+}
+
 // Page cover toolbar.
 .notion-app-inner.notion-dark-theme :where(
     .content-editable-void-no-select > div:has(.notion-page-cover) > div > div[style*="--c-bacEle"][style*="--c-shaOutMd"]
@@ -198,7 +203,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Code block — Language, Copy, Wrap, and More actions.
 .notion-app-inner.notion-dark-theme :where(.notion-code-block [style*="--c-shaOutMd"] [role="button"]) {
-    @include mixins.db-frame-button();
+    @include mixins.db-frame-button($highlight-open-menu: true);
 }
 
 // Page - Row hover
