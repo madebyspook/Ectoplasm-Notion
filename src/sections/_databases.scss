@@ -87,6 +87,64 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     }
 }
 
+// Form editor — Member-only notice.
+.notion-app-inner.notion-dark-theme :where(.layout-form > .layout-content > div > div[style*="--ca-bacSecTra"]:has(svg.lockSmall)) {
+    --ca-bacSecTra: var(--spook-bg-secondary);
+}
+
+// Form response view — Account notice.
+.notion-app-inner.notion-dark-theme :where(.layout-form-viewer > .layout-content > div[style*="background: var(--ca-palTraGra100)"]) {
+    --ca-palTraGra100: var(--spook-bg-secondary);
+}
+
+// Form editor — Text and dropdown answer placeholders.
+.notion-app-inner.notion-dark-theme :where(.layout-form) {
+    :where(
+        .formTextInput:disabled[placeholder],
+        div:has(svg.arrowChevronDoubleUpAndDownFillSmall) > div[style*="color: var(--c-texDis)"]
+    ) {
+        --c-texDis: var(--spook-text-muted);
+    }
+}
+
+// Form editor — Generated placeholders for empty editable fields.
+.notion-app-inner.notion-dark-theme :where(.layout-form [contenteditable="true"][placeholder]:empty:not(.pseudoAfter))::after,
+.notion-app-inner.notion-dark-theme :where(.layout-form .form-question-title .pseudoAfter[contenteditable="true"][placeholder]:empty)::before {
+    -webkit-text-fill-color: var(--spook-text-muted);
+}
+
+// Form response view — Answer fields and choice indicators.
+.notion-app-inner.notion-dark-theme :where(.layout-form-viewer) {
+    :where(
+        div[style*="--c-borStr"]:has(> .formTextInput),
+        [role="button"][data-testid="property-value"][style*="--c-borStr"]
+    ) {
+        --c-borStr: var(--spook-border);
+        background-color: var(--spook-bg-input) !important;
+    }
+
+    :where([role="button"][data-testid="property-value"]:not([aria-disabled="true"])) {
+        @include mixins.db-hover-button();
+    }
+
+    :where(label input.x-default-marker:is([type="radio"], [type="checkbox"]) + span) {
+        --ca-borStrTra: var(--spook-border);
+    }
+}
+
+// Form response dropdown — Search background and option row hover.
+.notion-app-inner.notion-dark-theme:has(.layout-form-viewer) :where(
+    .notion-overlay-container [role="dialog"]:has(input[placeholder="Search…"]):has([role="menu"])
+) {
+    :where([style*="background: var(--ca-bacSecTra)"]:has(> div > input[placeholder="Search…"])) {
+        --ca-bacSecTra: var(--spook-bg-input);
+    }
+
+    :where([role="menu"] [role="button"][aria-disabled="false"]) {
+        --ca-butHovBac: var(--spook-bg-interact);
+    }
+}
+
 // Database view tabs — Hover, selection, and the inactive tab's context menu.
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab:is(:hover, [aria-selected="true"], [aria-selected="false"][aria-expanded="true"])) {
     background-color: var(--spook-bg-interact) !important;
