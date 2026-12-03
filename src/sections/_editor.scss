@@ -160,6 +160,18 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     }
 }
 
+// New button setup — Name placeholder and icon outline.
+.notion-app-inner.notion-dark-theme :where(.notion-button-block) {
+    :where(input[placeholder="New button"])::placeholder {
+        color: var(--spook-text-muted);
+        opacity: 1;
+    }
+
+    :where([role="button"][aria-label="Add icon"][style*="--c-shaOutSm"]:has(> svg.emojiFaceFill)) {
+        --c-shaOutSm: var(--spook-shadow-raised);
+    }
+}
+
 // Button — Edit action.
 .notion-app-inner.notion-dark-theme :where(.notion-button-block [role="button"]:has(svg.gear)) {
     @include mixins.db-hover-button();

@@ -1,6 +1,7 @@
 @use '../abstracts/mixins';
 
-$button-editor: '.notion-overlay-container [role="dialog"]:has(header[role="button"] svg.dragHandle)';
+$button-editor-dialog: '.notion-overlay-container [role="dialog"]:has(header[role="button"] svg.dragHandle)';
+$button-editor: ':is(.notion-button-block, #{$button-editor-dialog})';
 $sub-page-picker: '.notion-overlay-container [role="dialog"]:has([style*="--ca-bacSecTra"] svg.collection)';
 $workspace-menu: '.notion-overlay-container [role="dialog"]:has(svg.gear):has(svg.personCropCircleBadgePlus)';
 $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has([role="button"][aria-haspopup="dialog"] svg.ellipsisSmall)';
@@ -131,12 +132,15 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
    ======================================== */
 
 // When and action cards share the elevated surface channel.
-.notion-app-inner.notion-dark-theme :where(#{$button-editor}) {
+.notion-app-inner.notion-dark-theme :where(#{$button-editor-dialog}) {
     --c-bacEle: var(--spook-bg-tertiary);
 }
 
-// Button edit modal — Step cards and controls.
-.notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role="dialog"]:has(.automation-list-item-base-step svg.cursorClick)) {
+// Button setup and edit modal — Step cards and controls.
+.notion-app-inner.notion-dark-theme :where(
+    .notion-button-block,
+    .notion-overlay-container [role="dialog"]:has(.automation-list-item-base-step svg.cursorClick)
+) {
     :where(.automation-list-item-base-step[style*="--c-bacEle"]) {
         --c-bacEle: var(--spook-bg-secondary);
     }
@@ -145,16 +149,16 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
         --ca-bacTerTra: var(--spook-bg-secondary);
     }
 
-    :where(footer [role="button"][aria-haspopup="dialog"][aria-label="Add action"]) {
-        --ca-outButHovBac: var(--spook-bg-interact);
-    }
-
     :where(.automation-list-item-base-step [role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall)) {
         @include mixins.db-hover-button();
     }
 
     :where(.automation-list-item-base-step .notion-focusable-within[style*="background-color: var(--c-palGra50)"]:has([data-content-editable-leaf])) {
         background-color: var(--spook-bg-input) !important;
+    }
+
+    :where(footer [role="button"][aria-haspopup="dialog"][aria-label="Add action"]) {
+        --ca-outButHovBac: var(--spook-bg-interact);
     }
 }
 
@@ -165,7 +169,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 }
 
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} [style*="box-shadow"][style*="--c-borSec"]:has(> [data-popup-origin] > [role="button"]) [role="button"]) {
-    @include mixins.db-frame-button();
+    @include mixins.db-frame-button($highlight-open-menu: true);
 }
 
 // Action type-icon badges.
@@ -183,7 +187,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
     --c-texSec: var(--spook-tag-text-default);
     --c-icoSec: var(--spook-tag-text-default);
     background-color: var(--spook-tag-bg-def) !important;
-    @include mixins.db-hover-button();
+    @include mixins.db-hover-button($highlight-open-menu: true);
 }
 
 // Add action.
@@ -194,6 +198,11 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 // Confirmation and variable editors match Insert block's native dark field surface.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} .notion-focusable-within[style*="--ca-bacSecTra"]) {
     --ca-bacSecTra: var(--spook-bg-input);
+}
+
+// Mention and formula controls.
+.notion-app-inner.notion-dark-theme :where(#{$button-editor} .notion-focusable-within [role="button"][aria-haspopup="dialog"]:has(> svg:is(.atSmall, .sumSmall))) {
+    @include mixins.db-hover-button($highlight-open-menu: true);
 }
 
 // Insert block placeholders use generated text and may inherit a text-fill color.
