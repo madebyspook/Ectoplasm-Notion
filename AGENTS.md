@@ -1,42 +1,42 @@
-# Ectoplasma — Agent Instructions
+# Ectoplasma Notion
 
-Ectoplasma is a custom macOS Notion Desktop theme. Preserve existing appearance and functionality unless explicitly requested otherwise.
+A custom macOS Notion Desktop theme within the Made by Spook ecosystem.
 
-## Architecture & Styling
+## Architecture
 
-- `src/main.scss` is the ordered SCSS entry point. Keep tokens and native mappings before component styles.
-- Define design tokens in `src/abstracts/_variables.scss`, native Notion mappings in `_native-variables.scss`, shared colors in `_colors.scss`, and component styling in `src/sections/`.
-- Prefer existing tokens and native mappings over custom selectors. Keep semantically distinct tokens separate, even when values match.
-- Inspect actual DOM and computed styles through CDP before styling unfamiliar elements. Never guess selectors or native variables.
-- Keep related styles and interaction states together, with concise comments identifying the affected UI elements.
-- For interactive elements, consider default, hover, focus, selected, disabled, and menu-open states where applicable. Menu triggers should generally retain their hover styling while open.
-- Inspect related components and states when fixing missing styling to catch similar omissions. Verify state attributes instead of assuming their implementation.
-- Reuse existing mixins and tokens. Database buttons use `db-hover-button` or `db-frame-button`; non-button hover surfaces use `--spook-bg-interact`.
-- Preserve native layout and behavior. Keep the Tab Bar's styling separate and scope icon glow to the icons themselves.
-- Prefer simple, targeted CSS. Avoid redundant selectors, compatibility fallbacks, and unnecessary abstractions.
+- `src/main.scss` — Ordered SCSS entry point. Keep tokens and native mappings before component styles.
+- `src/abstracts/_variables.scss` — Design tokens.
+- `src/abstracts/_native-variables.scss` — Native Notion variable mappings.
+- `src/abstracts/_colors.scss` — Shared colors imported by the token and native mapping modules.
+- `src/abstracts/_mixins.scss` — Shared styling mixins.
+- `src/sections/` — Component styling.
+- `start.sh` — Starts Notion with local CDP when needed and runs the loader.
+- `loader.js` — Lifecycle, watching, logging, and reconnection.
+- `scripts/injector.cjs` — CDP target discovery and CSS injection.
 
-## Build & Runtime
+## Styling
 
-- `npm run build` compiles SCSS into the tracked `dist/Ectoplasma.theme.css`. Never edit generated CSS directly.
-- Keep version metadata synchronized across `src/main.scss`, `package.json`, and `package-lock.json`.
-- `start.sh` launches Notion with CDP and starts `loader.js`. Build and watch commands do not launch Notion.
-- `loader.js` handles lifecycle, logging, watching, and reconnection; `scripts/injector.cjs` handles CDP discovery and injection.
-- Preserve startup, automatic injection, hot reload, reconnection, and single-instance protection unless explicitly changing them.
-- Avoid new dependencies, helper layers, or infrastructure without a clear need.
+- Preserve the established visual identity, native layout, and behavior unless explicitly requested otherwise.
+- Prefer existing tokens, native mappings, and mixins over custom selectors. Preserve semantically distinct tokens.
+- Inspect actual DOM, computed styles, and state attributes through CDP. Never guess selectors or native variables.
+- Keep related component styles and interaction states together. Check related components for similar styling gaps.
+- Account for relevant default, hover, focus, selected, disabled, and menu-open states. Preserve hover styling for open menu triggers when the open state can be verified.
+- Use `db-hover-button` or `db-frame-button` for database buttons and `--spook-bg-interact` for non-button hover surfaces. The mixins default to hover-only styling. Use `$highlight-open-menu: true` for triggers verified to expose `aria-haspopup` and `aria-expanded="true"` while open.
+- Keep Tab Bar styles in `src/sections/_tab-bar.scss` and scope icon glow to the icons themselves.
+- Prefer simple, targeted CSS without redundant selectors or unnecessary compatibility fallbacks.
 
-## Inspection & Validation
+## Development
 
-- Use CDP for DOM and style inspection. Non-destructive interactions may be simulated to inspect hover, menu-open, and other UI states.
-- Keep inspection read-only regarding user content. Never save sensitive page content, URLs, titles, IDs, or input values in reports.
-- Distinguish verified observations from assumptions and unsuccessful inspections.
-- For SCSS changes, run only `npm run build`.
-- For JavaScript changes, use `node --check`; for shell changes, use `bash -n`.
-- Validate once after completing changes. Do not introduce automated tests or additional checks unless requested.
-- For refactors requiring identical styling, verify that the generated CSS behavior remains unchanged.
+- Preserve startup, automatic injection, hot reload, reconnection, and single-instance protection for persistent loaders per user and checkout.
+- `npm run build` generates the tracked `dist/Ectoplasma.theme.css`.
+- Build and watch commands must not launch Notion.
+- Version references: `src/main.scss`, `package.json`, `package-lock.json`.
+- See [DEVELOPMENT.md](DEVELOPMENT.md) for manual setup and testing.
+
+## Validation
+
+- Keep user content read-only and exclude sensitive page content, URLs, titles, IDs, and input values from reports.
+- Run applicable checks once after completing changes: `npm run build` for SCSS, `node --check` for JavaScript, and `bash -n` for shell scripts.
+- Do not introduce automated test infrastructure unless requested.
+- For appearance-preserving refactors, verify that compiled CSS behavior remains unchanged.
 - Leave final visual verification to the user.
-
-## Documentation & Handoff
-
-- Keep public installation and usage instructions in `README.md` and development references in `DEVELOPMENT.md`.
-- Keep documentation concise and avoid duplicating instructions.
-- Summarize changes and mention any unverified behavior when completing a task.
