@@ -4,13 +4,13 @@ Quick reference for developing Ectoplasma for Notion Desktop on macOS.
 
 ## Commands
 
-| Command | Purpose |
-|---|---|
-| `npm ci` | Install development dependencies |
-| `npm run build` | Compile SCSS into `dist/Ectoplasma.theme.css` |
-| `npm run watch` | Automatically rebuild when SCSS changes |
-| `./start.sh` | Launch Notion with the theme loader |
-| `npm run inject` | Reapply compiled CSS without reloading Notion |
+```sh  
+npm ci              # Install development dependencies
+npm run build       # Compile SCSS into dist/Ectoplasma.theme.css
+npm run watch       # Automatically rebuild on SCSS changes
+./start.sh          # Launch Notion with the theme loader
+npm run inject      # Reapply compiled CSS without reloading Notion
+```
 
 ## Development Workflow
 
