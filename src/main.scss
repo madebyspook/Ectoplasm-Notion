@@ -1,9 +1,10 @@
 /**
  * @name Ectoplasma
- * @version 1.2.35
+ * @version 1.2.36
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 
+@use "../.generated/tokens";
 @use "abstracts/variables";
 @use "abstracts/mixins";
 @use "abstracts/native-variables";

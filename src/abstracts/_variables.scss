@@ -1,91 +1,71 @@
-@use 'colors';
+@use 'sass:map';
+@use 'sass:list';
+
+/** Base colors for Notion's named text, block, tag, status, and icon colors. */
+$palette: (
+    "gra": oklch(from color-mix(in oklch shorter hue, #7d7a75 65%, var(--color-electric)) calc(l * 1) c h),
+    "bro": oklch(from color-mix(in oklch shorter hue, #9f765a 90%, var(--color-electric)) calc(l * 1.1) c h),
+    "ora": oklch(from color-mix(in oklch shorter hue, #d2802d 85%, var(--color-electric)) calc(l * 1.1) c h),
+    "yel": oklch(from color-mix(in oklch shorter hue, #cbaa34 90%, var(--color-electric)) calc(l * 1.1) c h),
+    "gre": oklch(from color-mix(in oklch shorter hue, #509467 85%, var(--color-electric)) calc(l * 1.1) c h),
+    "blu": oklch(from color-mix(in oklch shorter hue, #387dc9 75%, var(--color-electric)) calc(l * 1.1) c h),
+    "pur": oklch(from color-mix(in oklch shorter hue, #a040d4 85%, var(--color-electric)) calc(l * 1.1) c h),
+    "pin": oklch(from color-mix(in oklch shorter hue, #c14c8a 85%, var(--color-electric)) calc(l * 1.1) c h),
+    "red": oklch(from color-mix(in oklch shorter hue, #cf4848 90%, var(--color-electric)) calc(l * 1.1) c h)
+);
+
+/** Notion's abbreviated color names in native variables. */
+$colors: map.keys($palette);
+
+// Native icon filenames retain their full color names.
+$icon-colors: (
+    "gra": "gray",
+    "lgr": "lightgray",
+    "bro": "brown",
+    "ora": "orange",
+    "yel": "yellow",
+    "gre": "green",
+    "blu": "blue",
+    "pur": "purple",
+    "pin": "pink",
+    "red": "red"
+);
+
+$color-selectors: ();
+@each $color in $colors {
+    $color-selectors: list.append($color-selectors,
+        '[style*="color: var(--c-#{$color}Tex"], [style*="color:var(--c-#{$color}Tex"]', comma);
+}
+$colored-text: ':is(#{$color-selectors})';
 
 /* ========================================
    ECTOPLASMA DESIGN TOKENS
    ======================================== */
 
 :root {
-    /* Colors */
-    --spook-electric: #3C86ff;
-    --spook-cosmic:   #4545D9;
-    --spook-ice:      #00d9f5;
-    --spook-plasma:   #F044C8;
-    --spook-neon:     #D6E5FF;
-
-    /* Surfaces */
-    --spook-bg-primary:   #0F0F14; // Application/editor and tooltip backgrounds; Default-button hover base.
-    --spook-bg-secondary: #131620; // Sidebar, peek and desktop Tab Bar surfaces; custom-button hover darkening.
-    --spook-bg-tertiary:  #171B27; // Menus, help, code/database controls, template banner, starter pills and workspace badge.
-    --spook-bg-interact:  #1B2336; // Used for hover and select backgrounds
-    --spook-bg-input:     var(--spook-bg-primary);
-
-    /* Borders */
-    --spook-border: #25355B;
-    // Border + Shadow for for elevented elements
+    /* Raised surfaces */
     --spook-shadow-raised:
-        0 0 0 1px var(--spook-border),
-        0 4px 12px -2px rgb(from var(--spook-bg-primary) r g b / 1);
+        0 0 0 1px var(--dark-border-default),
+        0 4px 12px -2px rgb(from var(--dark-background-primary) r g b / 1);
 
-
-    /* Text palette */
-    --spook-text-primary:    #CCDCF5; // Primary application text, selected view tabs, icons and masks.
-    --spook-text-secondary:  #6A7C99; // Secondary labels and icons; unselected view tabs and filter/sort/settings controls.
-    --spook-text-muted:      #4F6180; // Muted labels/icons, shortcuts, view controls and empty-block placeholders.
-
-    /* Colors */
-    --spook-gra: oklch(from color-mix(in oklch shorter hue, #7d7a75 65%, var(--spook-electric)) calc(l * 1) c h);
-    --spook-bro: oklch(from color-mix(in oklch shorter hue, #9f765a 90%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-ora: oklch(from color-mix(in oklch shorter hue, #d2802d 85%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-yel: oklch(from color-mix(in oklch shorter hue, #cbaa34 90%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-gre: oklch(from color-mix(in oklch shorter hue, #509467 85%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-blu: oklch(from color-mix(in oklch shorter hue, #387dc9 75%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-pur: oklch(from color-mix(in oklch shorter hue, #a040d4 85%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-pin: oklch(from color-mix(in oklch shorter hue, #c14c8a 85%, var(--spook-electric)) calc(l * 1.1) c h);
-    --spook-red: oklch(from color-mix(in oklch shorter hue, #cf4848 90%, var(--spook-electric)) calc(l * 1.1) c h);
-
-    /* Colored text */
-    @each $color in colors.$colors {
-        --spook-text-#{$color}: var(--spook-#{$color});
-    }
-
-    /* Background colors for text, callout and button */
+    /* Notion content palette */
     --spook-bg-gra: oklch(from var(--spook-gra) calc(l * 0.425) calc(c * 0.35) h);
-    --spook-bg-bro: oklch(from var(--spook-bro) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-ora: oklch(from var(--spook-ora) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-yel: oklch(from var(--spook-yel) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-gre: oklch(from var(--spook-gre) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-blu: oklch(from var(--spook-blu) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-pur: oklch(from var(--spook-pur) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-pin: oklch(from var(--spook-pin) calc(l * 0.5) calc(c * 0.45) h);
-    --spook-bg-red: oklch(from var(--spook-red) calc(l * 0.5) calc(c * 0.45) h);
-
-    /* Button hover Backgrounds */
-    --spook-button-hover-default: var(--spook-bg-interact);
-    @each $color in colors.$colors {
-        @if $color == "gra" {
-            --spook-button-hover-#{$color}: var(--spook-bg-primary);
-        } @else {
-            --spook-button-hover-#{$color}: color-mix(in srgb, var(--spook-bg-#{$color}) 70%, var(--spook-bg-secondary));
+    @each $name, $color in $palette {
+        --spook-#{$name}: #{$color};
+        @if $name != "gra" {
+            --spook-bg-#{$name}: oklch(from var(--spook-#{$name}) calc(l * 0.5) calc(c * 0.45) h);
         }
     }
 
-    /* Select/Status tag text */
-    --spook-tag-text-default: color-mix(in srgb, var(--spook-text-gra) 20%, var(--spook-text-primary));
-    @each $color in colors.$colors {
-        --spook-tag-text-#{$color}: color-mix(in srgb, var(--spook-text-#{$color}) 25%, var(--spook-text-primary));
+    /* Select/Status tags and filter chips */
+    --spook-tag-text-default: color-mix(in srgb, var(--spook-gra) 20%, var(--dark-text-primary));
+    --spook-tag-bg-def: rgb(from oklch(from var(--color-electric) calc(l * 1.2) c h) r g b / 12.24%);
+    --spook-tag-bg-gra: rgb(from oklch(from var(--color-electric) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
+    @each $name in $colors {
+        @if $name != "gra" {
+            --spook-tag-bg-#{$name}: rgb(from var(--spook-#{$name}) r g b / 66%);
+        }
     }
-
-    /* Select/Status tag backgrounds */
-    --spook-tag-bg-def: rgb(from oklch(from color-mix(in oklch shorter hue, #fffff3 0%, var(--spook-electric)) calc(l * 1.2) c h) r g b / 12.24%);
-    --spook-tag-bg-gra: rgb(from oklch(from color-mix(in oklch shorter hue, #fffceb 0%, var(--spook-electric)) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
-    --spook-tag-bg-bro: rgb(from var(--spook-bro) r g b / 66%);
-    --spook-tag-bg-ora: rgb(from var(--spook-ora) r g b / 66%);
-    --spook-tag-bg-yel: rgb(from var(--spook-yel) r g b / 66%);
-    --spook-tag-bg-gre: rgb(from var(--spook-gre) r g b / 66%);
-    --spook-tag-bg-blu: rgb(from var(--spook-blu) r g b / 66%);
-    --spook-tag-bg-pur: rgb(from var(--spook-pur) r g b / 66%);
-    --spook-tag-bg-pin: rgb(from var(--spook-pin) r g b / 66%);
-    --spook-tag-bg-red: rgb(from var(--spook-red) r g b / 66%);
 
     /* Native SVG icon colors */
     --spook-icon-filter-gra: brightness(0) saturate(100%) invert(83%) sepia(12%) saturate(550%) hue-rotate(180deg) brightness(105%);
@@ -98,27 +78,4 @@
     --spook-icon-filter-pur: saturate(120%) hue-rotate(-5deg) brightness(110%);
     --spook-icon-filter-pin: saturate(100%) hue-rotate(0deg) brightness(110%);
     --spook-icon-filter-red: saturate(100%) hue-rotate(0deg) brightness(110%);
-
-    --spook-icon-glow-gra: var(--spook-electric);
-    --spook-icon-glow-lgr: var(--spook-gra);
-    --spook-icon-glow-bro: var(--spook-bro);
-    --spook-icon-glow-ora: var(--spook-ora);
-    --spook-icon-glow-yel: var(--spook-yel);
-    --spook-icon-glow-gre: var(--spook-gre);
-    --spook-icon-glow-blu: var(--spook-blu);
-    --spook-icon-glow-pur: var(--spook-pur);
-    --spook-icon-glow-pin: var(--spook-pin);
-    --spook-icon-glow-red: var(--spook-red);
-
-    --spook-icon-strength-default: 0.7;
-    --spook-icon-strength-gra: 1;
-    --spook-icon-strength-lgr: 0.8;
-    --spook-icon-strength-bro: 1;
-    --spook-icon-strength-ora: 1;
-    --spook-icon-strength-yel: 1;
-    --spook-icon-strength-gre: 1;
-    --spook-icon-strength-blu: 1;
-    --spook-icon-strength-pur: 1;
-    --spook-icon-strength-pin: 1;
-    --spook-icon-strength-red: 1;
 }

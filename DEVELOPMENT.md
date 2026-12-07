@@ -6,8 +6,8 @@ Quick reference for developing Ectoplasma for Notion Desktop on macOS.
 
 ```sh  
 npm ci              # Install development dependencies
-npm run build       # Compile SCSS into dist/Ectoplasma.theme.css
-npm run watch       # Automatically rebuild on SCSS changes
+npm run build       # Fetch Brand tokens and compile dist/Ectoplasma.theme.css
+npm run watch       # Fetch Brand tokens, then rebuild on SCSS changes
 ./start.sh          # Launch Notion with the theme loader
 npm run inject      # Reapply compiled CSS without reloading Notion
 ```
@@ -20,9 +20,11 @@ npm run inject      # Reapply compiled CSS without reloading Notion
 
 Notion must use **Dark** appearance and **Standard** contrast.
 
-Main design tokens: `src/abstracts/_variables.scss`.
+Build and watch fetch Brand’s generated CSS at startup and bundle it into the theme. The generated Sass module in `.generated/` also lets text and icon glows use Brand’s shadow layers with local colors. Both commands require access to GitHub. Restart watch mode to fetch newer Brand tokens. [Brand token stylesheet](https://raw.githubusercontent.com/madebyspook/brand/main/src/tokens.css)
 
-**Test Page:** The Notion page **"Notion Theme"** contains a collection of blocks, databases, and other UI elements for testing theme styling and interactions.
+Local theme variables and the Notion content palette live in `src/abstracts/_variables.scss`.
+
+**Test Page:** The Notion page [Notion Theme](https://app.notion.com/p/theworldofisica/Notion-Theme-40604a1094368071b852e02b122569ad?source=copy_link) contains a collection of blocks, databases, and other UI elements for testing theme styling and interactions.
 
 ## How the Injector Works
 

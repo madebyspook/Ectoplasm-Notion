@@ -1,18 +1,27 @@
 @use '../abstracts/mixins';
-@use '../abstracts/colors';
+@use '../abstracts/variables';
 
 /* ========================================
    NATIVE SVG PAGE ICONS
    ======================================== */
 
 // Page Icon - Normal & Colored Icons
-   @each $color, $filename in colors.$icon-colors {
+@each $color, $filename in variables.$icon-colors {
+    $glow: var(--spook-#{$color});
+    $strength: 1;
+    @if $color == "gra" {
+        $glow: var(--color-electric);
+    } @else if $color == "lgr" {
+        $glow: var(--spook-gra);
+        $strength: 0.8;
+    }
+
     .notion-app-inner.notion-dark-theme :where(
         .notion-record-icon img[src^="/icons/"]:is([src$="_#{$filename}.svg"], [src*="_#{$filename}.svg?"])
     ) {
         @include mixins.icon-glow(
-            var(--spook-icon-strength-#{$color}),
-            var(--spook-icon-glow-#{$color}),
+            $strength,
+            $glow,
             $base-filter: var(--spook-icon-filter-#{$color})
         );
     }
@@ -27,7 +36,7 @@
     .notion-page-content .notion-page-block .content-editable-void-no-select > a[role="link"] .notion-record-icon svg:is(.page, .pageEmpty)
 ) {
     @include mixins.icon-glow(
-        var(--spook-icon-strength-default),
+        0.7,
         $base-filter: var(--spook-icon-filter-lgr)
     );
 }
@@ -37,9 +46,5 @@
     :is(h1, h2, h3, h4, h5, h6) .notion-page-mention-token
     img[src^="/icons/"]:is([src$="_gray.svg"], [src*="_gray.svg?"])
 ) {
-    @include mixins.icon-glow(
-        var(--spook-icon-strength-gra),
-        var(--spook-icon-glow-gra),
-        $base-filter: var(--spook-icon-filter-gra)
-    );
+    @include mixins.icon-glow($color: var(--color-electric), $base-filter: var(--spook-icon-filter-gra));
 }
