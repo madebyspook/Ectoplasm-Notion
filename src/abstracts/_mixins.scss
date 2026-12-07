@@ -1,25 +1,18 @@
-@mixin icon-glow($strength: 1, $color: var(--spook-electric), $base-filter: null) {
+@use '../../.generated/tokens' as brand;
+
+@mixin icon-glow($strength: 1, $color: var(--color-electric), $base-filter: null) {
     filter:
         $base-filter
-        drop-shadow(0 0 1px rgb(from var(--spook-bg-primary) r g b / calc(0.8 * #{$strength})))
-        drop-shadow(0 0 3px rgb(from #{$color} r g b / #{$strength}))
-        drop-shadow(0 0 8px rgb(from #{$color} r g b / calc(0.6 * #{$strength})))
+        drop-shadow(0 0 1px rgb(from var(--dark-background-primary) r g b / calc(0.8 * #{$strength})))
+        brand.drop-glow($color, $strength)
         !important;
 }
 
 @mixin text-glow($strength: 1, $color: currentColor) {
     text-shadow:
-        0 0 3px rgb(from #{$color} r g b / calc(0.8 * #{$strength})),
-        0 0 8px rgb(from #{$color} r g b / calc(0.4 * #{$strength}));
+        0 0 2px rgb(from var(--dark-background-primary) r g b ),
+        brand.text-glow($color, $strength);
 }
-
-@mixin box-shadow-glow($strength: 1, $color: var(--spook-electric)) {
-    box-shadow:
-        0 0 3px 1px rgb(from #{$color} r g b / calc(0.8 * #{$strength})),
-        0 0 8px 0.5px rgb(from #{$color} r g b / calc(0.5 * #{$strength})),
-        0 0 14px rgb(from #{$color} r g b / calc(0.25 * #{$strength}));
-}
-
 
 @mixin db-hover-button($highlight-open-menu: false) {
     $state: ':hover';
@@ -29,11 +22,11 @@
     }
 
     &#{$state} {
-        background-color: var(--spook-bg-interact) !important;
+        background-color: var(--dark-interaction-default) !important;
     }
 }
 
-@mixin db-frame-button($background: var(--spook-bg-tertiary), $highlight-open-menu: false) {
+@mixin db-frame-button($background: var(--dark-background-tertiary), $highlight-open-menu: false) {
     @include db-hover-button($highlight-open-menu);
     background-color: $background !important;
 }

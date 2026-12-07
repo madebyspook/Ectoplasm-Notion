@@ -1,5 +1,5 @@
 @use '../abstracts/mixins';
-@use '../abstracts/colors';
+@use '../abstracts/variables';
 
 $filter-bar: '.notion-collection_view-block [role="button"]:has(.notion-scroller > [data-popup-origin] > [role="button"] svg.plusSmall)';
 $table-row-action-frame: '.notion-table-view-cell [style*="--c-shaOutMd"]:is(:has(svg.peekSide, svg.arrowExpandDiagonal, [role="button"][aria-label*="comment" i]), .quickActionContainer:has([role="button"] > svg:is(.peekCenter, .duplicateSmall)))';
@@ -20,7 +20,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Keep the pinned property highlighted while its editor is open.
 .notion-app-inner.notion-dark-theme :where([data-pinned-property] [role="cell"][aria-haspopup="dialog"][aria-expanded="true"]) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Pinned and peek checkbox properties use the native strong-border channel.
@@ -28,7 +28,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     [data-pinned-property] div:has(> input[type="checkbox"]:enabled:not(:checked)),
     .notion-peek-renderer [role="table"] div:has(> input[type="checkbox"]:enabled:not(:checked))
 ) {
-    --ca-borStrTra: var(--spook-border);
+    --ca-borStrTra: var(--dark-border-default);
 }
 
 /* ========================================
@@ -40,17 +40,17 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-collection_view-block [role="textbox"][placeholder][style*="--cl-pagTitPlaTexCol"]:empty,
     .notion-collection_view_page-block > h1[role="textbox"][placeholder]:empty
 ) {
-    --cl-pagTitPlaTexCol: var(--spook-text-muted);
+    --cl-pagTitPlaTexCol: var(--dark-text-muted);
 }
 
 // New database — Data-source field and actions.
 .notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has(input[placeholder^="Add or link data source"])) {
     :where([style*="--ca-bacSecTra"]:has(> input[placeholder^="Add or link data source"])) {
-        --ca-bacSecTra: var(--spook-bg-input);
+        --ca-bacSecTra: var(--dark-background-input);
     }
 
     :where(input[placeholder^="Add or link data source"])::placeholder {
-        color: var(--spook-text-muted);
+        color: var(--dark-text-muted);
         opacity: 1;
     }
 
@@ -63,23 +63,23 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     }
 
     :where([role="menuitem"] [style*="--ca-bacTerTra"]:has(> svg.plusSmall)) {
-        --ca-bacTerTra: var(--spook-bg-tertiary);
+        --ca-bacTerTra: var(--dark-background-tertiary);
     }
 }
 
 // New relation — Name fields, menu rows, and Close button.
 .notion-app-inner.notion-dark-theme :where(.notion-view-settings-sidebar:has([role="menuitem"] svg.collectionArrow):has(input[role="switch"])) {
     :where([style*="--ca-bacSecTra"]:has(> input[type="text"])) {
-        --ca-bacSecTra: var(--spook-bg-input);
+        --ca-bacSecTra: var(--dark-background-input);
 
         > input[type="text"]::placeholder {
-            color: var(--spook-text-muted);
+            color: var(--dark-text-muted);
             opacity: 1;
         }
     }
 
     :where([role="menuitem"], [role="menuitemcheckbox"]):hover {
-        background-color: var(--spook-bg-interact) !important;
+        background-color: var(--dark-interaction-default) !important;
     }
 
     :where([role="button"][aria-label="Close"]:has(> svg.xMarkSmall)) {
@@ -89,12 +89,12 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Form editor — Member-only notice.
 .notion-app-inner.notion-dark-theme :where(.layout-form > .layout-content > div > div[style*="--ca-bacSecTra"]:has(svg.lockSmall)) {
-    --ca-bacSecTra: var(--spook-bg-secondary);
+    --ca-bacSecTra: var(--dark-background-secondary);
 }
 
 // Form response view — Account notice.
 .notion-app-inner.notion-dark-theme :where(.layout-form-viewer > .layout-content > div[style*="background: var(--ca-palTraGra100)"]) {
-    --ca-palTraGra100: var(--spook-bg-secondary);
+    --ca-palTraGra100: var(--dark-background-secondary);
 }
 
 // Form editor — Text and dropdown answer placeholders.
@@ -103,14 +103,14 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
         .formTextInput:disabled[placeholder],
         div:has(svg.arrowChevronDoubleUpAndDownFillSmall) > div[style*="color: var(--c-texDis)"]
     ) {
-        --c-texDis: var(--spook-text-muted);
+        --c-texDis: var(--dark-text-muted);
     }
 }
 
 // Form editor — Generated placeholders for empty editable fields.
 .notion-app-inner.notion-dark-theme :where(.layout-form [contenteditable="true"][placeholder]:empty:not(.pseudoAfter))::after,
 .notion-app-inner.notion-dark-theme :where(.layout-form .form-question-title .pseudoAfter[contenteditable="true"][placeholder]:empty)::before {
-    -webkit-text-fill-color: var(--spook-text-muted);
+    -webkit-text-fill-color: var(--dark-text-muted);
 }
 
 // Form response view — Answer fields and choice indicators.
@@ -119,8 +119,8 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
         div[style*="--c-borStr"]:has(> .formTextInput),
         [role="button"][data-testid="property-value"][style*="--c-borStr"]
     ) {
-        --c-borStr: var(--spook-border);
-        background-color: var(--spook-bg-input) !important;
+        --c-borStr: var(--dark-border-default);
+        background-color: var(--dark-background-input) !important;
     }
 
     :where([role="button"][data-testid="property-value"]:not([aria-disabled="true"])) {
@@ -128,7 +128,11 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     }
 
     :where(label input.x-default-marker:is([type="radio"], [type="checkbox"]) + span) {
-        --ca-borStrTra: var(--spook-border);
+        --ca-borStrTra: var(--dark-border-default);
+    }
+
+    :where(label input.x-default-marker[type="checkbox"]:enabled:not(:checked) + span):where(:hover, input:hover + span) {
+        background-color: var(--dark-background-secondary) !important;
     }
 }
 
@@ -137,29 +141,29 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-overlay-container [role="dialog"]:has(input[placeholder="Search…"]):has([role="menu"])
 ) {
     :where([style*="background: var(--ca-bacSecTra)"]:has(> div > input[placeholder="Search…"])) {
-        --ca-bacSecTra: var(--spook-bg-input);
+        --ca-bacSecTra: var(--dark-background-input);
     }
 
     :where([role="menu"] [role="button"][aria-disabled="false"]) {
-        --ca-butHovBac: var(--spook-bg-interact);
+        --ca-butHovBac: var(--dark-interaction-default);
     }
 }
 
 // Database view tabs — Hover, selection, and the inactive tab's context menu.
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-tab:is(:hover, [aria-selected="true"], [aria-selected="false"][aria-expanded="true"])) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Compact database view selector — Pill surface and hover.
 .notion-app-inner.notion-dark-theme :where(.notion-collection_view-block [role="tablist"] [role="button"][aria-haspopup="dialog"]:has(> svg.arrowChevronSingleDownSmall)) {
-    background-color: var(--spook-bg-secondary) !important;
+    background-color: var(--dark-background-secondary) !important;
     @include mixins.db-hover-button();
 }
 
 // Database - Header New Page button
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-item-add) {
-    --c-bluBacAccPri: var(--spook-electric);
-    --c-bluTexInvPri: var(--spook-text-primary);
+    --c-bluBacAccPri: var(--color-electric);
+    --c-bluTexInvPri: var(--dark-text-primary);
 }
 
 // Database - Header Buttons
@@ -193,7 +197,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-collection-automation-edit-view,
     .notion-collection-edit-view
 ) {
-    --ca-bacIntTra: var(--spook-bg-interact);
+    --ca-bacIntTra: var(--dark-interaction-default);
 }
 
 // View settings — The dialog is beside the backdrop, not inside it.
@@ -204,11 +208,11 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 // New view — Name field and placeholder.
 .notion-app-inner.notion-dark-theme :where([role="dialog"][aria-modal]) {
     :where([style*="--ca-bacSecTra"]:has(> input[placeholder="View name"])) {
-        --ca-bacSecTra: var(--spook-bg-input);
+        --ca-bacSecTra: var(--dark-background-input);
     }
 
     :where(input[placeholder="View name"])::placeholder {
-        color: var(--spook-text-muted);
+        color: var(--dark-text-muted);
         opacity: 1;
     }
 }
@@ -223,12 +227,12 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Database — Unchecked checkbox frames.
 .notion-app-inner.notion-dark-theme :where(.notion-collection_view-block div:has(> input[type="checkbox"]:enabled:not(:checked))) {
-    --ca-borStrTra: rgb(from var(--spook-electric) r g b / 0.45);
+    --ca-borStrTra: var(--dark-border-default);
 }
 
 // Checkbox group headers — Unchecked indicator border.
 .notion-app-inner.notion-dark-theme :where(.notion-collection_view-block > div > div:has(> input[type="checkbox"]:disabled:not(:checked))) {
-    --ca-borStrTra: var(--spook-border);
+    --ca-borStrTra: var(--dark-border-default);
 }
 
 // Database - Select/Status Pills - Default
@@ -243,7 +247,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 }
 
 // Database - Status Dot - Colored
-@each $color in colors.$colors {
+@each $color in variables.$colors {
     .notion-app-inner.notion-dark-theme :where([style*="--ca-#{$color}BacTerTra"][style*="--c-#{$color}TexPri"] div[style*="--c-#{$color}IcoAccPri"]) {
         --c-#{$color}IcoAccPri: oklch(from var(--spook-tag-bg-#{$color}) calc(l * 0.5) calc(c * 0.65) h / 1);
     }
@@ -255,29 +259,29 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Table view — Column header hover and open menu.
 .notion-app-inner.notion-dark-theme :where(.notion-table-view-header-cell [role="button"][aria-haspopup="dialog"]):where(:hover, [aria-expanded="true"]) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Table view — Linked-page cell entries, including sub-items.
 .notion-app-inner.notion-dark-theme :where(.notion-table-view-cell [role="button"]:has(.notion-record-icon)):where(:hover) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Table view — Row hover
 .notion-app-inner.notion-dark-theme :where(.notion-table-view .notion-table-view-row:hover) {
-    background-color: var(--spook-bg-interact);
+    background-color: var(--dark-interaction-default);
 }
 
 // Table view — Empty row hover.
 .notion-app-inner.notion-dark-theme :where(.notion-table-view .notion-table-view-empty-placeholder:hover) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Table view — Cell edit mode
 .notion-app-inner.notion-dark-theme:has(.notion-table-view) :where(
     .notion-overlay-container [role="dialog"]:has(> div:only-child > div:only-child > [role="textbox"][data-content-editable-leaf][contenteditable="true"]:only-child)
 ) {
-    background-color: var(--spook-bg-tertiary) !important;
+    background-color: var(--dark-background-tertiary) !important;
     --c-shaOutLg: var(--spook-shadow-raised);
 }
 
@@ -311,11 +315,11 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     #{$list-row-action-frame},
     :is(.notion-gallery-view, .notion-board-view) .notion-collection-item [style*="--c-shaOutMd"]:has(svg.pencilLineSmall, svg.ellipsisSmall)
 ) {
-    background-color: var(--spook-bg-tertiary) !important;
+    background-color: var(--dark-background-tertiary) !important;
     --c-shaOutMd: var(--spook-shadow-raised);
 
     &:has([role="button"]:hover) {
-        background-color: var(--spook-bg-interact) !important;
+        background-color: var(--dark-interaction-default) !important;
     }
 }
 
@@ -326,12 +330,12 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // List view — Row hover
 .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item > div > a[role="link"]:hover) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // List view — Empty page-title placeholder.
 .notion-app-inner.notion-dark-theme :where(.notion-list-view .notion-collection-item [data-content-editable-leaf][placeholder]:empty) {
-    --ca-texDisTra: var(--spook-text-muted);
+    --ca-texDisTra: var(--dark-text-muted);
 }
 
 // List View - Buttons
@@ -377,23 +381,23 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Gallery view — Card title and property regions below the preview.
 .notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item > [role="presentation"] > a[role="link"] > div ~ div) {
-    background-color: var(--spook-bg-tertiary) !important;
+    background-color: var(--dark-background-tertiary) !important;
     &:last-child {flex-grow: 1;> div:has(> [data-content-editable-leaf][placeholder]) {align-self: flex-start;}}
 }
 
 // Gallery view — Card Hover
 .notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item:hover > [role="presentation"] > a[role="link"] > div ~ div) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Gallery view — Card Hover Color
 .notion-app-inner.notion-dark-theme :where(.notion-gallery-view .notion-collection-item) {
-    --cl-carHovBac: var(--spook-bg-interact);
+    --cl-carHovBac: var(--dark-interaction-default);
 }
 
 // Gallery and Board views — Empty card-title placeholder.
 .notion-app-inner.notion-dark-theme :where(:is(.notion-gallery-view, .notion-board-view) .notion-collection-item [data-content-editable-leaf][placeholder]:empty) {
-    --ca-texDisTra: var(--spook-text-muted);
+    --ca-texDisTra: var(--dark-text-muted);
 }
 
 // Gallery view — Card preview backdrop and blank page preview.
@@ -401,7 +405,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-gallery-view .notion-collection-item > [role="presentation"] > a[role="link"] > div:first-child[style*="z-index:"],
     .notion-gallery-view .notion-collection-item [style*="background: var(--ca-bacSecTra)"]
 ) {
-    background-color: var(--spook-bg-secondary) !important;
+    background-color: var(--dark-background-secondary) !important;
 }
 
 // Gallery View - Buttons
@@ -427,7 +431,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
         :has([role="button"] > svg.plusSmall):has([role="button"] > svg.ellipsisSmall)
     )
 ) {
-    background-color: var(--spook-bg-secondary) !important;
+    background-color: var(--dark-background-secondary) !important;
 }
 
 // Board view — Gray column header and body.
@@ -437,18 +441,18 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
         :has([role="button"] > svg.plusSmall):has([role="button"] > svg.ellipsisSmall)
     )
 ) {
-    background-color: color-mix(in srgb, var(--spook-bg-tertiary) 75%, var(--spook-bg-secondary)) !important;
+    background-color: color-mix(in srgb, var(--dark-background-tertiary) 75%, var(--dark-background-secondary)) !important;
 }
 
 // Board view — Default and gray card faces.
 .notion-app-inner.notion-dark-theme :where(.notion-board-view .notion-collection-item) {
-    --c-bacEle: var(--spook-bg-tertiary); // Default
+    --c-bacEle: var(--dark-background-tertiary); // Default
     --c-graBacEle: var(--spook-bg-gra); // Gray
 }
 
 // Gray columns — Card outlines and the New page button share this border channel.
 .notion-app-inner.notion-dark-theme :where(.notion-board-view .notion-board-group[style*="--ca-graBacPriTra"]) {
-    --ca-graBorSecTra: var(--spook-border);
+    --ca-graBorSecTra: var(--dark-border-default);
 }
 
 // Board View - Buttons
@@ -464,7 +468,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-board-view .notion-board-group:is([style*="--ca-bacSecTra"], [style*="--ca-graBacPriTra"])
     [role="button"][style*="--c-texTer"]:has(> svg.plusSmall):not(.notion-collection-item *)
 ) {
-    @include mixins.db-frame-button(var(--spook-bg-primary));
+    @include mixins.db-frame-button(var(--dark-background-primary));
 }
 
 // Card Edit and More buttons triggered by shared rule in Gallery View
@@ -475,8 +479,8 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Timeline view — Canvas and dark overlay.
 .notion-app-inner.notion-dark-theme :where(.notion-timeline-view) {
-    --c-timBac: var(--spook-bg-primary);
-    --cd-timDarBac: rgb(from var(--spook-electric) r g b / 0.03);
+    --c-timBac: var(--dark-background-primary);
+    --cd-timDarBac: rgb(from var(--color-electric) r g b / 0.03);
 }
 
 
@@ -485,12 +489,12 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     .notion-timeline-view svg:has(g > path[fill="transparent"]) :is(path, polyline)[style*="stroke"],
     .notion-timeline-view .notion-timeline-item svg:has(circle[style*="stroke"]) :is(path, polyline, circle)[style*="stroke"]
 ) {
-    stroke: var(--spook-electric) !important;
+    stroke: var(--color-electric) !important;
 }
 
 // Timeline View - Filled dependency hover icon; leave transparent hit paths untouched.
 .notion-app-inner.notion-dark-theme :where(.notion-timeline-view svg:has(g > path[fill="transparent"]) > path:not([fill]):not([style*="stroke"])) {
-    fill: var(--spook-electric) !important;
+    fill: var(--color-electric) !important;
 }
 
 // Timeline items — Raised frame with the shared border color.
@@ -500,7 +504,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Timeline items — Tint the full card while preserving its opaque base surface.
 .notion-app-inner.notion-dark-theme :where(.notion-timeline-view .notion-timeline-item):hover {
-    background-image: linear-gradient(var(--spook-bg-interact), var(--spook-bg-interact)) !important;
+    background-image: linear-gradient(var(--dark-interaction-default), var(--dark-interaction-default)) !important;
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-timeline-view .notion-timeline-item > a[role="link"]) {
@@ -523,7 +527,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Feed cards — Hover surface and existing inset outline.
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-body .notion-page-block:has([style*="--c-butGroBac"]) [style*="background: var(--c-bacSec)"][style*="box-shadow"]):hover {
-    box-shadow: inset 0 0 0 1px var(--spook-border) !important;
+    box-shadow: inset 0 0 0 1px var(--dark-border-default) !important;
 }
 
 // Feed view — Match the truncated content fade to the card surface.
@@ -535,13 +539,13 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 // Feed view — See more button.
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-body .notion-page-block:has([style*="--c-butGroBac"]) [style*="linear-gradient"][style*="--c-selMarDisBac"] > [role="button"]) {
     @include mixins.db-frame-button();
-    color: var(--spook-text-primary) !important;
+    color: var(--dark-text-primary) !important;
     box-shadow: var(--spook-shadow-raised) !important;
 }
 
 // Feed view — Image More toolbar surface and button.
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-body .notion-page-block:has([style*="--c-butGroBac"]) [role="figure"] [style*="background: var(--c-bacEle)"][style*="--c-shaOutMd"]:has(svg.ellipsisSmall)) {
-    --c-bacEle: var(--spook-bg-tertiary);
+    --c-bacEle: var(--dark-background-tertiary);
     --c-shaOutMd: var(--spook-shadow-raised);
 
     [role="button"]:has(svg.ellipsisSmall) {
@@ -551,7 +555,7 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // Feed view — Shared React and More toolbar surface.
 .notion-app-inner.notion-dark-theme :where(.notion-collection-view-body .notion-page-block [style*="--c-butGroBac"]:has([role="button"][aria-haspopup="dialog"] svg.ellipsisSmall)) {
-    --c-butGroBac: var(--spook-bg-primary);
+    --c-butGroBac: var(--dark-background-primary);
 }
 
 // Feed view — Page action buttons in the grouped toolbar.
@@ -565,8 +569,8 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
 
 // DB Template Editor - Banner
 .notion-app-inner.notion-dark-theme :where(.peek-top-hover-area [style*="background-color: var(--c-yelBacSec)"]) {
-    --c-yelBacSec: var(--spook-bg-tertiary); // Background
-    --c-yelTexSec: var(--spook-text-primary); // Text
-    --c-yelIcoSec: var(--spook-text-muted); // Learn more Icon
-    --ca-yelBorStrTra: var(--spook-border); // Duplicate every… button border.
+    --c-yelBacSec: var(--dark-background-tertiary); // Background
+    --c-yelTexSec: var(--dark-text-primary); // Text
+    --c-yelIcoSec: var(--dark-text-muted); // Learn more Icon
+    --ca-yelBorStrTra: var(--dark-border-default); // Duplicate every… button border.
 }

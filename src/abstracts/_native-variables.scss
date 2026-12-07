@@ -1,40 +1,40 @@
-@use 'colors';
+@use 'variables';
 
 /* ========================================
    NOTION PAGE RENDERERS — NATIVE VARIABLE BRIDGE
    ======================================== */
 
 // Notion page renderers — dark application palette; separate from the desktop Tab Bar.
-// Shared native mappings use Spook tokens; component exceptions live in sections/.
+// Native mappings use Brand and Notion content tokens; component exceptions live in sections/.
 .notion-app-inner.notion-dark-theme {
     // Background Colors
-    --c-bacPri: var(--spook-bg-primary); // Application/editor backgrounds; database shadows.
-    --c-bacSec: var(--spook-bg-secondary); // Sidebar background; template Default badges.
-    --c-popBac: var(--spook-bg-tertiary); // Elevated surfaces: Formatting toolbar; block/type menus; database Filter/Sort popovers; desktop-tab preview.
-    --c-whiButBac: var(--spook-bg-tertiary); // Help-button background.
+    --c-bacPri: var(--dark-background-primary); // Application/editor backgrounds; database shadows.
+    --c-bacSec: var(--dark-background-secondary); // Sidebar background; template Default badges.
+    --c-popBac: var(--dark-background-tertiary); // Elevated surfaces: Formatting toolbar; block/type menus; database Filter/Sort popovers; desktop-tab preview.
+    --c-whiButBac: var(--dark-background-tertiary); // Help-button background.
 
     // Text Colors
-    --c-texPri: var(--spook-text-primary); // Editor text; sidebar/database labels; selected view tabs; database SVGs and masks.
-    --c-texAccPri: var(--spook-text-primary); // Sidebar tree labels.
-    --c-texSec: var(--spook-text-secondary); // Sidebar/editor/database labels; unselected view tabs; filter/sort/settings triggers; SVGs and masks.
-    --c-texTer: var(--spook-text-muted); // Sidebar, page-header and database labels.
-    --c-graTexAccPri: var(--spook-text-muted); // Search shortcut; view/control labels; View/hide details.
+    --c-texPri: var(--dark-text-primary); // Editor text; sidebar/database labels; selected view tabs; database SVGs and masks.
+    --c-texAccPri: var(--dark-text-primary); // Sidebar tree labels.
+    --c-texSec: var(--dark-text-secondary); // Sidebar/editor/database labels; unselected view tabs; filter/sort/settings triggers; SVGs and masks.
+    --c-texTer: var(--dark-text-muted); // Sidebar, page-header and database labels.
+    --c-graTexAccPri: var(--dark-text-muted); // Search shortcut; view/control labels; View/hide details.
 
     // Neutral icons
-    --c-icoPri: var(--spook-text-primary); // Header/database SVGs; unchecked to-do borders.
-    --c-icoSec: var(--spook-text-secondary); // Sidebar/editor/database/control SVGs; masked icons.
-    --c-icoTer: var(--spook-text-muted); // Sidebar SVGs; database text and icons.
+    --c-icoPri: var(--dark-text-primary); // Header/database SVGs.
+    --c-icoSec: var(--dark-text-secondary); // Sidebar/editor/database/control SVGs; masked icons.
+    --c-icoTer: var(--dark-text-muted); // Sidebar SVGs; database text and icons.
 
     // Borders
-    --ca-borPriTra: var(--spook-border); // Borders: Callout, Divider, Button, Page link, New Page Db Button
-    --ca-borSecTra: var(--spook-border); // Border: Table View Grid, Board View Item, Gallery Item, Profile Icon
-    --c-borSec: var(--spook-border); // Sidebar inset divider and section border.
-    --c-borPri: var(--spook-border); // Breadcrumb spans; ordinary-table and embedded tab-block borders.
+    --ca-borPriTra: var(--dark-border-default); // Borders: Callout, Divider, Button, Page link, New Page Db Button
+    --ca-borSecTra: var(--dark-border-default); // Border: Table View Grid, Board View Item, Gallery Item, Profile Icon
+    --c-borSec: var(--dark-border-default); // Sidebar inset divider and section border.
+    --c-borPri: var(--dark-border-default); // Breadcrumb spans; ordinary-table and embedded tab-block borders.
 
     // Colored Elements
-    @each $color in colors.$colors {
-        --c-#{$color}TexSec: var(--spook-text-#{$color}); // Colored Text
-        --c-#{$color}TexPri: var(--spook-tag-text-#{$color}); // DB Select/Status tag text.
+    @each $color in variables.$colors {
+        --c-#{$color}TexSec: var(--spook-#{$color}); // Colored Text
+        --c-#{$color}TexPri: color-mix(in srgb, var(--spook-#{$color}) 25%, var(--dark-text-primary)); // DB Select/Status tag text.
         --c-#{$color}BacSec: var(--spook-bg-#{$color}); // Colored Backgrounds: Button, Callout, Text Background
         --ca-#{$color}BacTerTra: var(--spook-tag-bg-#{$color}); // Select/Status tag backgrounds
     }

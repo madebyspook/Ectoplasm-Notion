@@ -5,8 +5,8 @@
    ======================================== */
 
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container) {
-    --ca-bacIntTra: var(--spook-bg-interact); // Page Hover Background
-    --c-bacEle: var(--spook-bg-secondary); // Collapsed-sidebar flyout panel Background
+    --ca-bacIntTra: var(--dark-interaction-default); // Page Hover Background
+    --c-bacEle: var(--dark-background-secondary); // Collapsed-sidebar flyout panel Background
 }
 // Fly-in sidebar — Raised frame uses the large native shadow channel.
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar > [style*="--c-shaOutLg"]) {
@@ -20,20 +20,17 @@
 
 // Search or ask — Cmd+K shortcut badge.
 .notion-app-inner.notion-dark-theme :where([role="button"][aria-label="Search or ask"] > span > div) {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 // Home and Meeting — Filter the wrapper so the icon mask does not clip its glow.
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container [role="tab"][aria-selected] span:has(> span[role="graphics-symbol"])) {
     @include mixins.icon-glow(
-        $color: var(--spook-icon-glow-lgr),
+        $color: var(--spook-gra),
         $base-filter: var(--spook-icon-filter-lgr)
     );
 }
 
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container [role="tab"][aria-selected="true"] span:has(> span[role="graphics-symbol"])) {
-    @include mixins.icon-glow(
-        $color: var(--spook-icon-glow-gra),
-        $base-filter: var(--spook-icon-filter-gra)
-    );
+    @include mixins.icon-glow($base-filter: var(--spook-icon-filter-gra));
 }

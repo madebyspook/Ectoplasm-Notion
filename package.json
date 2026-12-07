@@ -1,6 +1,6 @@
 {
   "name": "ectoplasm-notion",
-  "version": "1.2.35",
+  "version": "1.2.36",
   "private": true,
   "description": "Ectoplasma theme for macOS Notion Desktop, injected through Chrome DevTools Protocol.",
   "themeName": "Ectoplasma",
@@ -9,7 +9,9 @@
     "url": "https://github.com/madebyspook/Ectoplasm-Notion.git"
   },
   "scripts": {
+    "prebuild": "node scripts/fetch-brand.mjs",
     "build": "sass --style=expanded --no-source-map --no-error-css src/main.scss dist/Ectoplasma.theme.css",
+    "prewatch": "node scripts/fetch-brand.mjs",
     "watch": "sass --watch --poll --style=expanded --no-source-map --no-error-css src/main.scss:dist/Ectoplasma.theme.css",
     "inspect": "node scripts/inspect.mjs",
     "inject": "node loader.js --once"

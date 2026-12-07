@@ -12,22 +12,22 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Notification header — Pin, collapse, filter, and more hover surfaces.
 .notion-app-inner.notion-dark-theme :where([role="region"]:has([role="feed"]) [role="button"]:has(svg:is(.pin, .arrowChevronDoubleBackward, .filter, .ellipsis))) {
-    --ca-bacIntTra: var(--spook-bg-interact);
+    --ca-bacIntTra: var(--dark-interaction-default);
 }
 
 // Notification categories — Heading text.
 .notion-app-inner.notion-dark-theme :where([role="feed"] [style*="--c-sidSecCol"]) {
-    --c-sidSecCol: var(--spook-text-primary);
+    --c-sidSecCol: var(--dark-text-primary);
 }
 
 // Notification row — Native hover surface.
 .notion-app-inner.notion-dark-theme :where([role="feed"] article a[role="link"][style*="--ca-bacIntTra"]) {
-    --ca-bacIntTra: var(--spook-bg-interact);
+    --ca-bacIntTra: var(--dark-interaction-default);
 }
 
 // Notification hover toolbar — Shared fill, frame, and button hover.
 .notion-app-inner.notion-dark-theme :where([role="feed"] article [style*="--c-butGroBac"]:has(svg.archiveBox)) {
-    --c-butGroBac: var(--spook-bg-tertiary);
+    --c-butGroBac: var(--dark-background-tertiary);
     border-color: transparent !important;
     box-shadow: var(--spook-shadow-raised) !important;
 
@@ -38,28 +38,28 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Tooltips — background, labels and shortcuts
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container) {
-    --c-bacAccPri: var(--spook-bg-tertiary);
-    --c-texInvPri: var(--spook-text-primary);
-    --c-texInvSec: var(--spook-text-secondary);
-    --ca-bacIntTra: var(--spook-bg-interact);
+    --c-bacAccPri: var(--dark-background-tertiary);
+    --c-texInvPri: var(--dark-text-primary);
+    --c-texInvSec: var(--dark-text-secondary);
+    --ca-bacIntTra: var(--dark-interaction-default);
 }
 
 // Property tooltips — Background.
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container .notion-property-value-tooltip) {
-    --c-bacAccPri: var(--spook-bg-tertiary);
+    --c-bacAccPri: var(--dark-background-tertiary);
 }
 
 // Link mention preview — Frame, text, and More button.
 .notion-app-inner.notion-dark-theme :where(#{$link-preview}) {
     --c-shaOutMd: var(--spook-shadow-raised);
-    color: var(--spook-text-secondary);
+    color: var(--dark-text-secondary);
 
     [style*="color:"] {
-        color: var(--spook-text-secondary) !important;
+        color: var(--dark-text-secondary) !important;
     }
 
     [role="button"][aria-haspopup="dialog"]:has(svg.ellipsisSmall) {
-        border-color: var(--spook-border) !important;
+        border-color: var(--dark-border-default) !important;
         @include mixins.db-frame-button();
     }
 }
@@ -71,37 +71,37 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // New page modal — Background.
 .notion-app-inner.notion-dark-theme :where(.notion-dialog[role="dialog"][style*="--ca-popWaxPapBac"]) {
-    --ca-popWaxPapBac: var(--spook-bg-tertiary);
+    --ca-popWaxPapBac: var(--dark-background-tertiary);
 }
 
 // Search field - Background
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container [role="dialog"] [style*="--ca-bacSecTra"]:has(> input[role="combobox"])) {
-    --ca-bacSecTra: var(--spook-bg-input);
+    --ca-bacSecTra: var(--dark-background-input);
 }
 
 // Add tag — Token-input search surface and text.
 .notion-app-inner.notion-dark-theme :where(.notion-overlay-container :is([role="combobox"], .notion-scroller)[style*="--ca-tokInpMenIteBac"]:has(input)) {
-    --ca-tokInpMenIteBac: var(--spook-bg-input);
+    --ca-tokInpMenIteBac: var(--dark-background-input);
 
     input {
-        color: var(--spook-text-secondary);
-        &::placeholder { color: var(--spook-text-secondary); }
+        color: var(--dark-text-secondary);
+        &::placeholder { color: var(--dark-text-secondary); }
     }
 }
 
 // Add sub-page — Search surface and text.
 .notion-app-inner.notion-dark-theme :where(#{$sub-page-picker} [style*="--ca-bacSecTra"]:has(input)) {
-    --ca-bacSecTra: var(--spook-bg-input);
+    --ca-bacSecTra: var(--dark-background-input);
 
     input {
-        color: var(--spook-text-secondary);
-        &::placeholder { color: var(--spook-text-secondary); }
+        color: var(--dark-text-secondary);
+        &::placeholder { color: var(--dark-text-secondary); }
     }
 }
 
 // Result rows use this native channel for their highlighted background.
 .notion-app-inner.notion-dark-theme :where(#{$sub-page-picker} [role="menu"]) {
-    --ca-butHovBac: var(--spook-bg-interact);
+    --ca-butHovBac: var(--dark-interaction-default);
 }
 
 // Property editor — Name, description, and Add option fields.
@@ -110,7 +110,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
     .notion-overlay-container [role="presentation"] > [style*="--ca-bacSecTra"]:has(> input[placeholder="Type a new option…"]),
     .notion-overlay-container [role="presentation"] > [style*="--ca-bacSecTra"]:has(> div > textarea)
 ) {
-    --ca-bacSecTra: var(--spook-bg-input);
+    --ca-bacSecTra: var(--dark-background-input);
 }
 
 // Icon picker — Header tabs and Remove action.
@@ -120,11 +120,11 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Workspace menu — Panel surface and account-email hover.
 .notion-app-inner.notion-dark-theme :where(#{$workspace-menu}) {
-    --c-bacEle: var(--spook-bg-tertiary);
+    --c-bacEle: var(--dark-background-tertiary);
 }
 
 .notion-app-inner.notion-dark-theme :where(#{$workspace-menu} [style*="--c-texSec"]:has(svg.ellipsisSmall)):hover {
-    background-color: var(--spook-bg-interact) !important;
+    background-color: var(--dark-interaction-default) !important;
 }
 
 /* ========================================
@@ -133,7 +133,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // When and action cards share the elevated surface channel.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor-dialog}) {
-    --c-bacEle: var(--spook-bg-tertiary);
+    --c-bacEle: var(--dark-background-tertiary);
 }
 
 // Button setup and edit modal — Step cards and controls.
@@ -142,11 +142,11 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
     .notion-overlay-container [role="dialog"]:has(.automation-list-item-base-step svg.cursorClick)
 ) {
     :where(.automation-list-item-base-step[style*="--c-bacEle"]) {
-        --c-bacEle: var(--spook-bg-secondary);
+        --c-bacEle: var(--dark-background-secondary);
     }
 
     :where(.automation-list-item-icon > [style*="--ca-bacTerTra"]:has(> svg)) {
-        --ca-bacTerTra: var(--spook-bg-secondary);
+        --ca-bacTerTra: var(--dark-background-secondary);
     }
 
     :where(.automation-list-item-base-step [role="button"][aria-haspopup="dialog"]:has(> svg.ellipsisSmall)) {
@@ -154,17 +154,17 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
     }
 
     :where(.automation-list-item-base-step .notion-focusable-within[style*="background-color: var(--c-palGra50)"]:has([data-content-editable-leaf])) {
-        background-color: var(--spook-bg-input) !important;
+        background-color: var(--dark-background-input) !important;
     }
 
     :where(footer [role="button"][aria-haspopup="dialog"][aria-label="Add action"]) {
-        --ca-outButHovBac: var(--spook-bg-interact);
+        --ca-outButHovBac: var(--dark-interaction-default);
     }
 }
 
 // Action hover toolbar — The frame uses an inline shadow rather than a shadow token.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} [style*="box-shadow"][style*="--c-borSec"]:has(> [data-popup-origin] > [role="button"])) {
-    --c-bacEle: var(--spook-bg-tertiary);
+    --c-bacEle: var(--dark-background-tertiary);
     box-shadow: var(--spook-shadow-raised) !important;
 }
 
@@ -174,8 +174,8 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Action type-icon badges.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} header[role="button"] > div:first-child [style*="background"]:has(> svg)) {
-    --c-icoSec: var(--spook-electric);
-    --c-bluIcoAccPri: var(--spook-electric);
+    --c-icoSec: var(--color-electric);
+    --c-bluIcoAccPri: var(--color-electric);
     --ca-bacTerTra: var(--spook-tag-bg-def);
     --ca-bluBacSecTra: var(--spook-tag-bg-def);
 }
@@ -197,7 +197,7 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Confirmation and variable editors match Insert block's native dark field surface.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} .notion-focusable-within[style*="--ca-bacSecTra"]) {
-    --ca-bacSecTra: var(--spook-bg-input);
+    --ca-bacSecTra: var(--dark-background-input);
 }
 
 // Mention and formula controls.
@@ -207,13 +207,13 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Insert block placeholders use generated text and may inherit a text-fill color.
 .notion-app-inner.notion-dark-theme :where(#{$button-editor} .notion-focusable-within [data-content-editable-leaf][placeholder]:empty)::after {
-    color: var(--spook-text-muted);
-    -webkit-text-fill-color: var(--spook-text-muted);
+    color: var(--dark-text-muted);
+    -webkit-text-fill-color: var(--dark-text-muted);
 }
 
 // Page Side Peek & Center Peek
 .notion-app-inner.notion-dark-theme :where(.notion-peek-renderer) {
-    --c-bacEle: var(--spook-bg-secondary); // background
+    --c-bacEle: var(--dark-background-secondary); // background
     --c-shaOutMd: var(--spook-shadow-raised); //Border & Shadow
 }
 
@@ -242,9 +242,9 @@ $link-preview: '.notion-overlay-container [role="dialog"]:has(svg.linkSmall):has
 
 // Confirmation Dialog
 .notion-app-inner.notion-dark-theme :where(.notion-dialog[role="dialog"]) {
-    --c-bacEle: var(--spook-bg-secondary);
+    --c-bacEle: var(--dark-background-secondary);
     --c-shaOutScr: var(--spook-shadow-raised);
-    --c-redTexAccPri: var(--spook-plasma);
-    --ca-redBorPriTra: rgb(from var(--spook-plasma) r g b / 0.4);
-    --ca-redBacIntTra: rgb(from var(--spook-plasma) r g b / 0.16);
+    --c-redTexAccPri: var(--color-plasma);
+    --ca-redBorPriTra: rgb(from var(--color-plasma) r g b / 0.4);
+    --ca-redBacIntTra: rgb(from var(--color-plasma) r g b / 0.16);
 }
