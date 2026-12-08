@@ -3,15 +3,15 @@
 
 /** Base colors for Notion's named text, block, tag, status, and icon colors. */
 $palette: (
-    "gra": oklch(from color-mix(in oklch shorter hue, #7d7a75 65%, var(--color-electric)) calc(l * 1) c h),
-    "bro": oklch(from color-mix(in oklch shorter hue, #9f765a 90%, var(--color-electric)) calc(l * 1.1) c h),
-    "ora": oklch(from color-mix(in oklch shorter hue, #d2802d 85%, var(--color-electric)) calc(l * 1.1) c h),
-    "yel": oklch(from color-mix(in oklch shorter hue, #cbaa34 90%, var(--color-electric)) calc(l * 1.1) c h),
-    "gre": oklch(from color-mix(in oklch shorter hue, #509467 85%, var(--color-electric)) calc(l * 1.1) c h),
-    "blu": oklch(from color-mix(in oklch shorter hue, #387dc9 75%, var(--color-electric)) calc(l * 1.1) c h),
-    "pur": oklch(from color-mix(in oklch shorter hue, #a040d4 85%, var(--color-electric)) calc(l * 1.1) c h),
-    "pin": oklch(from color-mix(in oklch shorter hue, #c14c8a 85%, var(--color-electric)) calc(l * 1.1) c h),
-    "red": oklch(from color-mix(in oklch shorter hue, #cf4848 90%, var(--color-electric)) calc(l * 1.1) c h)
+    "gra": oklch(from color-mix(in oklch shorter hue, #7d7a75 65%, var(--brand-color-electric)) calc(l * 1) c h),
+    "bro": oklch(from color-mix(in oklch shorter hue, #9f765a 90%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "ora": oklch(from color-mix(in oklch shorter hue, #d2802d 85%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "yel": oklch(from color-mix(in oklch shorter hue, #cbaa34 90%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "gre": oklch(from color-mix(in oklch shorter hue, #509467 85%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "blu": oklch(from color-mix(in oklch shorter hue, #387dc9 75%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "pur": oklch(from color-mix(in oklch shorter hue, #a040d4 85%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "pin": oklch(from color-mix(in oklch shorter hue, #c14c8a 85%, var(--brand-color-electric)) calc(l * 1.1) c h),
+    "red": oklch(from color-mix(in oklch shorter hue, #cf4848 90%, var(--brand-color-electric)) calc(l * 1.1) c h)
 );
 
 /** Notion's abbreviated color names in native variables. */
@@ -45,8 +45,8 @@ $colored-text: ':is(#{$color-selectors})';
 :root {
     /* Raised surfaces */
     --spook-shadow-raised:
-        0 0 0 1px var(--dark-border-default),
-        0 4px 12px -2px rgb(from var(--dark-background-primary) r g b / 1);
+        0 0 0 1px var(--brand-dark-border-default),
+        0 4px 12px -2px rgb(from var(--brand-dark-background-primary) r g b / 1);
 
     /* Notion content palette */
     --spook-bg-gra: oklch(from var(--spook-gra) calc(l * 0.425) calc(c * 0.35) h);
@@ -58,9 +58,9 @@ $colored-text: ':is(#{$color-selectors})';
     }
 
     /* Select/Status tags and filter chips */
-    --spook-tag-text-default: color-mix(in srgb, var(--spook-gra) 20%, var(--dark-text-primary));
-    --spook-tag-bg-def: rgb(from oklch(from var(--color-electric) calc(l * 1.2) c h) r g b / 12.24%);
-    --spook-tag-bg-gra: rgb(from oklch(from var(--color-electric) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
+    --spook-tag-text-default: color-mix(in srgb, var(--spook-gra) 20%, var(--brand-dark-text-primary));
+    --spook-tag-bg-def: rgb(from oklch(from var(--brand-color-electric) calc(l * 1.2) c h) r g b / 12.24%);
+    --spook-tag-bg-gra: rgb(from oklch(from var(--brand-color-electric) calc(l * 0.8) calc(c * 0.4) h) r g b / 60.59%);
     @each $name in $colors {
         @if $name != "gra" {
             --spook-tag-bg-#{$name}: rgb(from var(--spook-#{$name}) r g b / 66%);

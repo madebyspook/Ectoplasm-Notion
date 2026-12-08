@@ -1,16 +1,16 @@
 @use '../../.generated/tokens' as brand;
 
-@mixin icon-glow($strength: 1, $color: var(--color-electric), $base-filter: null) {
+@mixin icon-glow($strength: 1, $color: var(--brand-color-electric), $base-filter: null) {
     filter:
         $base-filter
-        drop-shadow(0 0 1px rgb(from var(--dark-background-primary) r g b / calc(0.8 * #{$strength})))
+        drop-shadow(0 0 1px rgb(from var(--brand-dark-background-primary) r g b / calc(0.8 * #{$strength})))
         brand.drop-glow($color, $strength)
         !important;
 }
 
 @mixin text-glow($strength: 1, $color: currentColor) {
     text-shadow:
-        0 0 2px rgb(from var(--dark-background-primary) r g b ),
+        0 0 2px rgb(from var(--brand-dark-background-primary) r g b ),
         brand.text-glow($color, $strength);
 }
 
@@ -22,11 +22,11 @@
     }
 
     &#{$state} {
-        background-color: var(--dark-interaction-default) !important;
+        background-color: var(--brand-dark-interaction-default) !important;
     }
 }
 
-@mixin db-frame-button($background: var(--dark-background-tertiary), $highlight-open-menu: false) {
+@mixin db-frame-button($background: var(--brand-dark-background-tertiary), $highlight-open-menu: false) {
     @include db-hover-button($highlight-open-menu);
     background-color: $background !important;
 }

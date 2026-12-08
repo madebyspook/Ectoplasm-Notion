@@ -5,11 +5,10 @@ const destination = new URL('../.generated/_tokens.scss', import.meta.url);
 
 /** Replaces preset colors while preserving glow geometry and opacity. */
 function glowPreset(tokens, name, strength) {
-    return tokens
-        .match(new RegExp(`^\\s*--glow-${name}:\\s*([^;]+);`, 'm'))[1]
-        .trim()
-        .replace(/#[\da-f]{6}([\da-f]{2})?\b/gi, (_, alpha = 'ff') =>
-            `rgb(from #{$color} r g b / calc(${parseInt(alpha, 16)} / 255 * ${strength}))`);
+    const preset = tokens.match(new RegExp(`^\\s*--brand-glow-${name}:\\s*([^;]+);`, 'm'));
+    if (!preset) throw new Error(`Brand CSS is missing --brand-glow-${name}`);
+    return preset[1].trim().replace(/#[\da-f]{6}([\da-f]{2})?\b/gi, (_, alpha = 'ff') =>
+        `rgb(from #{$color} r g b / calc(${parseInt(alpha, 16)} / 255 * ${strength}))`);
 }
 
 const response = await fetch(source, { signal: AbortSignal.timeout(15_000) });
