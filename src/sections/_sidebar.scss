@@ -5,8 +5,8 @@
    ======================================== */
 
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar-container) {
-    --ca-bacIntTra: var(--dark-interaction-default); // Page Hover Background
-    --c-bacEle: var(--dark-background-secondary); // Collapsed-sidebar flyout panel Background
+    --ca-bacIntTra: var(--brand-dark-interaction-default); // Page Hover Background
+    --c-bacEle: var(--brand-dark-background-secondary); // Collapsed-sidebar flyout panel Background
 }
 // Fly-in sidebar — Raised frame uses the large native shadow channel.
 .notion-app-inner.notion-dark-theme :where(.notion-sidebar > [style*="--c-shaOutLg"]) {
@@ -20,7 +20,7 @@
 
 // Search or ask — Cmd+K shortcut badge.
 .notion-app-inner.notion-dark-theme :where([role="button"][aria-label="Search or ask"] > span > div) {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Home and Meeting — Filter the wrapper so the icon mask does not clip its glow.

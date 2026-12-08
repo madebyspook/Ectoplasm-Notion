@@ -12,13 +12,13 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Page title — placeholder text
 .notion-app-inner.notion-dark-theme :where(.notion-page-block h1[placeholder]) {
-    --cl-pagTitPlaTexCol: var(--dark-text-muted);
+    --cl-pagTitPlaTexCol: var(--brand-dark-text-muted);
 }
 
 // Page title — populated text glow; :empty also matches the generated placeholder.
 .notion-app-inner.notion-dark-theme :where(.notion-page-block h1:not(:empty)) {
-    color: var(--color-neon);
-    @include mixins.text-glow(2, var(--color-electric));
+    color: var(--brand-color-neon);
+    @include mixins.text-glow(2, var(--brand-color-electric));
 }
 
 /* ========================================
@@ -32,14 +32,14 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Page header — Share and More use the native fill on hover and while open.
 .notion-app-inner.notion-dark-theme :where(.notion-topbar :is(.notion-topbar-share-menu, .notion-topbar-more-button)[aria-haspopup="dialog"]) {
-    --ca-bacIntTra: var(--dark-interaction-default);
+    --ca-bacIntTra: var(--brand-dark-interaction-default);
 }
 
 // Page cover toolbar.
 .notion-app-inner.notion-dark-theme :where(
     .content-editable-void-no-select > div:has(.notion-page-cover) > div > div[style*="--c-bacEle"][style*="--c-shaOutMd"]
 ) {
-    --c-bacEle: var(--dark-background-tertiary);
+    --c-bacEle: var(--brand-dark-background-tertiary);
     --c-shaOutMd: var(--spook-shadow-raised);
 
     > [role="button"],
@@ -62,40 +62,40 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     .notion-page-block h1[contenteditable="true"],
     .notion-page-content [contenteditable="true"]
 ) {
-    caret-color: var(--color-neon) !important;
+    caret-color: var(--brand-color-neon) !important;
 }
 
 // New Page - Get started with pills (Buttom of Page)
 .notion-app-inner.notion-dark-theme :where([data-content-editable-root] .content-editable-void-no-select > [role="menu"]:has(svg.notionTemplate)) {
-    --ca-bacTerTra: var(--dark-background-tertiary);
+    --ca-bacTerTra: var(--brand-dark-background-tertiary);
 }
 
 // Peek new-page actions — Empty page, templates, and New template.
 .notion-app-inner.notion-dark-theme :where(.notion-peek-renderer [role="menu"]:has(svg.plus) [role="button"]) {
     // Native menu highlighting can persist after the pointer leaves the button.
-    --ca-butHovBac: var(--dark-interaction-default);
+    --ca-butHovBac: var(--brand-dark-interaction-default);
     @include mixins.db-hover-button();
 }
 
 // Comment input — placeholder.
 .notion-app-inner.notion-dark-theme :where(.discussion-input-text-block[placeholder="Add a comment…"]) {
-    --ca-texDisTra: var(--dark-text-muted);
+    --ca-texDisTra: var(--brand-dark-text-muted);
 }
 
 // Margin comments — Native hover surface.
 .notion-app-inner.notion-dark-theme :where(.notion-margin-discussion-item) {
-    --c-hovMarDisBac: var(--dark-interaction-default);
-    --c-selMarDisBac: var(--dark-interaction-default);
+    --c-hovMarDisBac: var(--brand-dark-interaction-default);
+    --c-selMarDisBac: var(--brand-dark-interaction-default);
 }
 
 // Margin comment reply — Input field surface.
 .notion-app-inner.notion-dark-theme :where(.notion-margin-discussion-item .notion-discussion-input .notion-focusable-within:has(.discussion-input-text-block)) {
-    background-color: var(--dark-background-input) !important;
+    background-color: var(--brand-dark-background-input) !important;
 }
 
 // Comment hover toolbar — Shared fill, frame, and button hover.
 .notion-app-inner.notion-dark-theme :where([style*="--c-shaOutMd"]:has(svg.emojiFacePlusSmall):has(svg.checkmarkSmall):has(svg.ellipsisSmall)) {
-    --c-bacEle: var(--dark-background-tertiary);
+    --c-bacEle: var(--brand-dark-background-tertiary);
     --c-shaOutMd: var(--spook-shadow-raised);
 
     > [data-popup-origin] > [role="button"] {
@@ -114,8 +114,8 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 .notion-app-inner.notion-dark-theme :where(.notion-page-content [contenteditable="true"]
 #{$bold}:not(:where(#{$headings} *))) {
     font-weight: 700 !important;
-    color: var(--color-neon);
-    @include mixins.text-glow(1, var(--color-electric));
+    color: var(--brand-color-neon);
+    @include mixins.text-glow(1, var(--brand-color-electric));
 }
 
 // Code Highlight - Color
@@ -123,7 +123,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     .notion-inline-code-container > .notion-enable-hover:not([data-notion-highlight]),
     .notion-inline-code-container > .notion-enable-hover[data-notion-highlight$="_background"]
 ) {
-    color: var(--color-electric) !important;
+    color: var(--brand-color-electric) !important;
 }
 
 // quote
@@ -134,13 +134,13 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     &::before {
         // Position a non-interactive pseudo-element over the native quote border to keep the glow confined to the vertical line.
         content: ''; position: absolute; inset-block: 0; inset-inline-start: -3px; inline-size: 0; border-inline-start: inherit; pointer-events: none;
-        box-shadow: var(--glow-box-default);
+        box-shadow: var(--brand-glow-box-default);
     }
 }
 
 // Empty Block  — Placeholder: Empty block, quote, list, toggle, headers
 .notion-app-inner.notion-dark-theme :where(.notion-page-content [contenteditable="true"][placeholder]:empty) {
-    --ca-texDisTra: var(--dark-text-muted);
+    --ca-texDisTra: var(--brand-dark-text-muted);
 }
 
 // Colored Blocks
@@ -151,10 +151,10 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 .notion-app-inner.notion-dark-theme :where(.notion-button-block) {
     @each $color in variables.$colors {
         @if $color == "gra" {
-            --cl-palGra400: var(--dark-background-primary);
+            --cl-palGra400: var(--brand-dark-background-primary);
         } @else {
             $native: string.to-upper-case(string.slice($color, 1, 1)) + string.slice($color, 2);
-            --ca-pal#{$native}400: color-mix(in srgb, var(--spook-bg-#{$color}) 70%, var(--dark-background-secondary));
+            --ca-pal#{$native}400: color-mix(in srgb, var(--spook-bg-#{$color}) 70%, var(--brand-dark-background-secondary));
         }
     }
 }
@@ -162,7 +162,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 // New button setup — Name placeholder and icon outline.
 .notion-app-inner.notion-dark-theme :where(.notion-button-block) {
     :where(input[placeholder="New button"])::placeholder {
-        color: var(--dark-text-muted);
+        color: var(--brand-dark-text-muted);
         opacity: 1;
     }
 
@@ -178,14 +178,14 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Button - Default Hover Color
 .notion-app-inner.notion-dark-theme :where(.notion-button-block [role="button"]:is([style*="--c-whiButHovBac"],[style*="hsl(from var(--c-bacPri)"]):hover) {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Callout
 
 // Synced block — Action toolbar surface and frame.
 .notion-app-inner.notion-dark-theme :where(.notion-transclusion-block-component [style*="--c-shaOutMd"]:has([role="button"])) {
-    --c-bacEle: var(--dark-background-tertiary);
+    --c-bacEle: var(--brand-dark-background-tertiary);
     --c-shaOutMd: var(--spook-shadow-raised);
 
     > div > [role="button"] {
@@ -195,7 +195,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Synced block — Electric selection frame.
 .notion-app-inner.notion-dark-theme :where(.notion-transclusion-block-halo) {
-    border-color: var(--color-electric) !important;
+    border-color: var(--brand-color-electric) !important;
 }
 
 // Code Block - Background
@@ -208,7 +208,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 }
 // Code block — Action toolbar frame.
 .notion-app-inner.notion-dark-theme :where(.notion-code-block [style*="--c-shaOutMd"]:has([role="button"])) {
-    --c-bacEle: var(--dark-background-tertiary);
+    --c-bacEle: var(--brand-dark-background-tertiary);
     --c-shaOutMd: var(--spook-shadow-raised);
 }
 
@@ -222,12 +222,12 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     .notion-page-content :is(.notion-page-block, .notion-collection_view_page-block) .content-editable-void-no-select > a[role="link"]:hover,
     .notion-page-content a:is(.notion-page-mention-token, .notion-link-mention-token):hover
 ) {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Page mentions extend their hover surface with a native 3px shadow.
 .notion-app-inner.notion-dark-theme :where(.notion-page-content a:is(.notion-page-mention-token, .notion-link-mention-token):hover) {
-    box-shadow: 0 0 0 3px var(--dark-interaction-default) !important;
+    box-shadow: 0 0 0 3px var(--brand-dark-interaction-default) !important;
 }
 
 // Page link
@@ -236,7 +236,7 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 .notion-app-inner.notion-dark-theme :where(
     .notion-equation-block [data-content-editable-void] [style*="--ca-graBacPriTra"]:has(> [role="button"][aria-haspopup="dialog"])
 ) {
-    --ca-graBacPriTra: var(--dark-background-tertiary);
+    --ca-graBacPriTra: var(--brand-dark-background-tertiary);
 }
 
 // Equation — The open editor paints both its trigger and a block selection halo.
@@ -244,13 +244,13 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     .notion-equation-block [role="button"][aria-expanded="true"],
     .notion-equation-block:has([role="button"][aria-expanded="true"]) > .notion-selectable-halo
 ) {
-    background-color: var(--dark-background-tertiary) !important;
+    background-color: var(--brand-dark-background-tertiary) !important;
 }
 
 // Headers & Toggle Headers
 .notion-app-inner.notion-dark-theme :where(.notion-page-content #{$headings}:not(:empty)) {
-    color: var(--color-neon);
-    @include mixins.text-glow(2, var(--color-electric));
+    color: var(--brand-color-neon);
+    @include mixins.text-glow(2, var(--brand-color-electric));
 }
 
 // Keep color for Headers
@@ -279,27 +279,27 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Checklist - Completed Text
 .notion-app-inner.notion-dark-theme .notion-to_do-block .notion-strikethrough-container {
-    color: var(--dark-text-secondary) !important;
+    color: var(--brand-dark-text-secondary) !important;
 }
 
 // Checklist — Unchecked frames use the native primary icon color.
 .notion-app-inner.notion-dark-theme :where(.notion-to_do-block div:has(> input[type="checkbox"]:enabled:not(:checked))) {
-    --c-icoPri: var(--dark-border-default);
+    --c-icoPri: var(--brand-dark-border-default);
 }
 
 // The bulk selection input extends beyond the visible square.
 .notion-app-inner.notion-dark-theme :where(div:hover:has(> input[type="checkbox"]:enabled:not(:checked):hover)) {
-    background-color: var(--dark-background-secondary) !important;
+    background-color: var(--brand-dark-background-secondary) !important;
 }
 
 // Checklist & Database - Checked Fill Color
 .notion-app-inner.notion-dark-theme :where(div:has(> input[type="checkbox"]:enabled)) {
-    --c-bluBacAccPri: var(--color-electric);
+    --c-bluBacAccPri: var(--brand-color-electric);
 }
 
 // Checklist & Database - Checkmark color
 .notion-app-inner.notion-dark-theme :where(div:has(> input[type="checkbox"]:enabled:checked) svg) {
-    fill: var(--dark-text-primary);
+    fill: var(--brand-dark-text-primary);
 }
 
 // Toggle and toggle headings — Expand/collapse arrow.
@@ -309,25 +309,25 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Toggle Content Text — Placeholder.
 .notion-app-inner.notion-dark-theme :where(.notion-page-content .notion-toggle-block [role="button"][style*="--c-texTer"] span[style*="--ca-texDisTra"]) {
-    --ca-texDisTra: var(--dark-text-muted);
+    --ca-texDisTra: var(--brand-dark-text-muted);
 }
 
 // Toggle & Toggle Heading - Empty Block Hover Background
 .notion-app-inner.notion-dark-theme :where(
     .notion-page-content #{$toggle-blocks}:has(+ [role="button"]) > div[style*="background"]:not(.notion-selectable-halo)
 ) {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Toggle & Toggle Heading - Empty Block Drop Background
 .notion-app-inner.notion-dark-theme :where(.notion-page-content #{$toggle-blocks} + [role="button"]):hover {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Block drop indicator — Native overlay has no semantic class.
 .notion-app-inner.notion-dark-theme :where(.notion-selectable > div:is([style*="height: 4px"], [style*="width: 4px"])[style*="z-index: 88"][style*="pointer-events: none"]) {
-    background-color: var(--color-neon) !important;
-    box-shadow: var(--glow-box-strong);
+    background-color: var(--brand-color-neon) !important;
+    box-shadow: var(--brand-glow-box-strong);
 
     &[style*="height: 4px"] { height: 1px !important; }
     &[style*="width: 4px"] { width: 1px !important; }
@@ -335,23 +335,23 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Divider - Glow
 // .notion-app-inner.notion-dark-theme :where(.notion-divider-block [role="separator"]) {
-//     background-color: var(--color-neon) !important;
-//     box-shadow: var(--glow-box-strong);
+//     background-color: var(--brand-color-neon) !important;
+//     box-shadow: var(--brand-glow-box-strong);
 // }
 
 // Table — Header row and column cells.
 .notion-app-inner.notion-dark-theme :where(.notion-table-block th) {
-    background-color: var(--dark-background-secondary) !important;
+    background-color: var(--brand-dark-background-secondary) !important;
 }
 
 // Table — Add row/column controls, including the combined corner control.
 .notion-app-inner.notion-dark-theme :where(.notion-table-block [role="button"]:has(> div > svg.plusFillSmall)):hover {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Tabs - Active and Hover Background
 .notion-app-inner.notion-dark-theme :where(.notion-tab-block [role="tablist"] [role="tab"]:is(:hover, [aria-selected="true"])) {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Tabs — Add tab button.
@@ -361,14 +361,14 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
 
 // Tabs - Empty block hover
 .notion-app-inner.notion-dark-theme :where(.notion-tab-block [role="tabpanel"] .notion-text-block > [role="button"][style*="--ca-bacIntTra"]:hover) {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Synced block
 
 // Table of contents — Entry hover.
 .notion-app-inner.notion-dark-theme :where(.notion-table_of_contents-block a[role="link"]):hover {
-    background-color: var(--dark-interaction-default) !important;
+    background-color: var(--brand-dark-interaction-default) !important;
 }
 
 // Floating table of contents — Current entry hover.
@@ -378,5 +378,5 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     > a[role="link"][href*="#"][style*="--c-bluTexAccPri"]:hover
     > div[style*="background: var(--ca-bacTerTra)"]
 ) {
-    --ca-bacTerTra: var(--dark-interaction-default);
+    --ca-bacTerTra: var(--brand-dark-interaction-default);
 }

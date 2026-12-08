@@ -10,7 +10,7 @@
     $glow: var(--spook-#{$color});
     $strength: 1;
     @if $color == "gra" {
-        $glow: var(--color-electric);
+        $glow: var(--brand-color-electric);
     } @else if $color == "lgr" {
         $glow: var(--spook-gra);
         $strength: 0.8;
@@ -46,5 +46,5 @@
     :is(h1, h2, h3, h4, h5, h6) .notion-page-mention-token
     img[src^="/icons/"]:is([src$="_gray.svg"], [src*="_gray.svg?"])
 ) {
-    @include mixins.icon-glow($color: var(--color-electric), $base-filter: var(--spook-icon-filter-gra));
+    @include mixins.icon-glow($color: var(--brand-color-electric), $base-filter: var(--spook-icon-filter-gra));
 }
