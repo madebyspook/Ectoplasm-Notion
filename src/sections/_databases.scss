@@ -23,6 +23,23 @@ $list-row-action-frame: '.notion-list-view .notion-collection-item [style*="--c-
     background-color: var(--brand-dark-interaction-default) !important;
 }
 
+// Sub-item rows in an open database page.
+.notion-app-inner.notion-dark-theme :where(.notion-page-block [role="menu"] [role="button"][aria-label="Editable title"]) {
+    @include mixins.db-hover-button();
+}
+
+// New sub-item title placeholder.
+.notion-app-inner.notion-dark-theme :where(.notion-page-block [role="button"][aria-label="Editable title"] [role="textbox"][placeholder]:empty) {
+    --ca-texDisTra: var(--brand-dark-text-muted);
+}
+
+// Disabled fields in the property editor.
+.notion-app-inner.notion-dark-theme :where([role="dialog"]:has(input[placeholder="Property name"]) [role="menuitem"][aria-disabled="true"]) {
+    color: var(--brand-dark-text-muted) !important;
+    fill: var(--brand-dark-text-muted) !important;
+    opacity: 1 !important;
+}
+
 // Pinned and peek checkbox properties use the native strong-border channel.
 .notion-app-inner.notion-dark-theme :where(
     [data-pinned-property] div:has(> input[type="checkbox"]:enabled:not(:checked)),

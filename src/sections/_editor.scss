@@ -230,7 +230,15 @@ $toggle-blocks: ':is(.notion-toggle-block, .notion-header-block, .notion-sub_hea
     box-shadow: 0 0 0 3px var(--brand-dark-interaction-default) !important;
 }
 
-// Page link
+// Text links use the secondary text color.
+.notion-app-inner.notion-dark-theme :where(a.notion-link-token) {
+    color: var(--brand-dark-text-secondary) !important;
+
+    > span[style*="text-decoration"] {
+        text-decoration-color: var(--brand-dark-text-secondary) !important;
+        opacity: 1 !important;
+    }
+}
 
 // Equation — Empty block placeholder background.
 .notion-app-inner.notion-dark-theme :where(
