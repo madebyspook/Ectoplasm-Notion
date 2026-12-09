@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /**
  * @name Ectoplasma
- * @version 1.2.37
+ * @version 1.2.38
  * @description Dark futuristic theme with electric-blue glow for macOS Notion Desktop
  */
 /* Made by Spook Brand v1.0.1 */
@@ -370,6 +370,14 @@
   box-shadow: 0 0 0 3px var(--brand-dark-interaction-default) !important;
 }
 
+.notion-app-inner.notion-dark-theme :where(a.notion-link-token) {
+  color: var(--brand-dark-text-secondary) !important;
+}
+.notion-app-inner.notion-dark-theme :where(a.notion-link-token) > span[style*=text-decoration] {
+  text-decoration-color: var(--brand-dark-text-secondary) !important;
+  opacity: 1 !important;
+}
+
 .notion-app-inner.notion-dark-theme :where(.notion-equation-block [data-content-editable-void] [style*="--ca-graBacPriTra"]:has(> [role=button][aria-haspopup=dialog])) {
   --ca-graBacPriTra: var(--brand-dark-background-tertiary);
 }
@@ -693,6 +701,20 @@ a[role=link]:has(svg.arrowExpandDiagonalSmall),
 
 .notion-app-inner.notion-dark-theme :where([data-pinned-property] [role=cell][aria-haspopup=dialog][aria-expanded=true]) {
   background-color: var(--brand-dark-interaction-default) !important;
+}
+
+.notion-app-inner.notion-dark-theme :where(.notion-page-block [role=menu] [role=button][aria-label="Editable title"]):hover {
+  background-color: var(--brand-dark-interaction-default) !important;
+}
+
+.notion-app-inner.notion-dark-theme :where(.notion-page-block [role=button][aria-label="Editable title"] [role=textbox][placeholder]:empty) {
+  --ca-texDisTra: var(--brand-dark-text-muted);
+}
+
+.notion-app-inner.notion-dark-theme :where([role=dialog]:has(input[placeholder="Property name"]) [role=menuitem][aria-disabled=true]) {
+  color: var(--brand-dark-text-muted) !important;
+  fill: var(--brand-dark-text-muted) !important;
+  opacity: 1 !important;
 }
 
 .notion-app-inner.notion-dark-theme :where([data-pinned-property] div:has(> input[type=checkbox]:enabled:not(:checked)),
